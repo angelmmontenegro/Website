@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Talking Bird (Parrot) — Engagement 3</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #616161;
+      --rule: #e3e3e3;
+      --soft: #f5f5f5;
+      --flag: #d2362c;
+      --pass: #1f7a4d;
+      --focus: #0066cc;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: -.012em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a, button { color: inherit; font: inherit; }
+    a { text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+    .route-bar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      min-height: 48px; padding: 14px 18px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      font-size: 13px; line-height: 1;
+    }
+    .route-bar a { text-decoration: none; }
+    .route-bar a:hover { text-decoration: underline; }
+    .route-bar nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+    .route-bar nav::-webkit-scrollbar { display: none; }
+    .route-bar nav a { white-space: nowrap; color: var(--muted); }
+    .route-bar nav a:hover { color: var(--ink); }
+
+    .page { max-width: 1040px; margin: 0 auto; padding: 0 50px 150px; }
+    section { padding: 88px 0 0; scroll-margin-top: 48px; }
+
+    .eyebrow { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    h1 { margin: 0; font-size: clamp(38px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; }
+    h2 { margin: 0 0 28px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -.025em; font-weight: 600; }
+    h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.015em; font-weight: 600; }
+    p { margin: 0; }
+    .lede { margin-top: 22px; max-width: 640px; font-size: 19px; color: var(--muted); }
+
+    .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--ink); }
+    .meta dt { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .meta dd { margin: 0; }
+
+    /* results */
+    .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .result { padding: 22px; border: 1px solid var(--rule); border-radius: 4px; }
+    .result .id { font-size: 13px; color: var(--muted); }
+    .result .big { margin: 10px 0 4px; font-size: 52px; line-height: 1; letter-spacing: -.04em; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .result .big small { font-size: 20px; color: var(--muted); font-weight: 500; letter-spacing: -.01em; }
+    .result.flag .big { color: var(--flag); }
+    .result .what { font-size: 15px; }
+    .tag { display: inline-block; margin-top: 14px; padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: 600; }
+    .tag.pass { background: #e6f2ec; color: var(--pass); }
+    .tag.flag { background: #fbe9e7; color: var(--flag); }
+
+    .dots-wrap { margin-top: 40px; }
+    .dots { display: grid; grid-template-columns: repeat(31, 1fr); gap: 5px; max-width: 620px; }
+    .dots span { aspect-ratio: 1; border-radius: 50%; background: #d9d9d9; }
+    .dots span.x { background: var(--flag); }
+    .dots-key { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .dots-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+    /* tests */
+    .test { padding: 34px 0; border-top: 1px solid var(--rule); }
+    .test:first-of-type { border-top: 1px solid var(--ink); }
+    .test-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .test-head .count { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .rows { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px 28px; }
+    .rows dt { font-size: 13px; color: var(--muted); padding-top: 2px; }
+    .rows dd { margin: 0; }
+    details { margin-top: 22px; }
+    summary { cursor: pointer; font-size: 14px; width: max-content; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+ "; }
+    details[open] summary::before { content: "− "; }
+    pre { margin: 12px 0 0; padding: 18px; overflow-x: auto; background: var(--soft); border-radius: 4px; font-family: var(--mono); font-size: 13px; line-height: 1.55; }
+
+    /* tables */
+    .table-scroll { overflow-x: auto; border-top: 1px solid var(--ink); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 16px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+    th { font-size: 12px; font-weight: 500; color: var(--muted); }
+    td:first-child, th:first-child { white-space: nowrap; font-weight: 600; }
+    .map-table { min-width: 860px; }
+
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .note { padding: 22px; background: var(--soft); border-radius: 4px; }
+    .note p { margin-top: 8px; }
+
+    footer { margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .route-bar { min-height: 44px; padding: 13px 12px; }
+      .page { padding: 0 18px 110px; }
+      section { padding-top: 64px; }
+      .meta, .results, .notes { grid-template-columns: 1fr; }
+      .meta { gap: 16px; }
+      .rows { grid-template-columns: 1fr; gap: 4px; }
+      .rows dd { margin-bottom: 12px; }
+      .dots { gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="route-bar">
+    <a href="/">← angel montenegro</a>
+    <nav aria-label="Sections">
+      <a href="#results">results</a>
+      <a href="#tests">tests</a>
+      <a href="#controls">controls</a>
+      <a href="#recommendations">recommendations</a>
+      <a href="#open">open questions</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section id="top">
+      <p class="eyebrow">BUS 3319 · Data Analytics and Accounting Information Systems · Engagement 3</p>
+      <h1>Talking Bird (Parrot)<br>Expenditure cycle review</h1>
+      <p class="lede">A Z-Change consulting engagement. We tested three expenditure-cycle risks with SQL, assessed the controls behind them, and made a recommendation for each.</p>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</dd></div>
+        <div><dt>Transaction cycle</dt><dd>Expenditure</dd></div>
+        <div><dt>Risks tested</dt><dd>Unauthorized approvals, three-way match exceptions, vendor overpayments</dd></div>
+      </dl>
+    </section>
+
+    <section id="results">
+      <h2>Results at a glance</h2>
+      <div class="results">
+        <div class="result">
+          <div class="id">R1 · Unauthorized purchase approval</div>
+          <div class="big">0 <small>of 291</small></div>
+          <p class="what">requisitions had an exception</p>
+          <span class="tag pass">No exceptions</span>
+        </div>
+        <div class="result flag">
+          <div class="id">R2 · Three-way match exceptions</div>
+          <div class="big">57 <small>of 310</small></div>
+          <p class="what">records had a quantity difference with no note</p>
+          <span class="tag flag">Possible exceptions</span>
+        </div>
+        <div class="result">
+          <div class="id">R3 · Vendor overpayments</div>
+          <div class="big">0 <small>of 310</small></div>
+          <p class="what">invoices were overpaid</p>
+          <span class="tag pass">No exceptions</span>
+        </div>
+      </div>
+
+      <div class="dots-wrap">
+        <div class="dots" id="dots" role="img" aria-label="310 records, 57 highlighted as quantity differences without a note"></div>
+        <div class="dots-key">
+          <span><i style="background:var(--flag)"></i>57 quantity differences with no note (18%)</span>
+          <span><i style="background:#d9d9d9"></i>253 other records</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tests">
+      <h2>The three tests</h2>
+
+      <article class="test" id="r1">
+        <div class="test-head">
+          <h3>R1 · Unauthorized purchase approval</h3>
+          <span class="count">0 exceptions in 291 requisitions</span>
+        </div>
+        <dl class="rows">
+          <dt>Rule</dt><dd>Every purchase requisition must be approved by an employee other than the requester, and the approver must have enough spending authority.</dd>
+          <dt>Population</dt><dd>The <code>requisitions</code> table, 291 records.</dd>
+          <dt>Result</dt><dd>No exceptions found among the 291 requisitions tested.</dd>
+          <dt>Evidence</dt><dd>The query compares requester and approver IDs, checks that the approver exists in the employee table, and compares each requisition’s amount to the approver’s limit. No violations were found.</dd>
+          <dt>What it does and doesn’t establish</dt><dd>With no violations found, the result supports compliance, but it doesn’t prove every purchase control operated correctly.</dd>
+          <dt>Evidence that would confirm it</dt><dd>Requisition documentation, approval logs, or delegation-of-authority policies showing approvals were properly authorized.</dd>
+        </dl>
+        <details>
+          <summary>Show query</summary>
+<pre><code>SELECT COUNT(*) AS total_requisitions
+FROM requisitions;
+
+SELECT r.id AS requisition_id,
+       r.amount AS requested_amount,
+       r.requester_employee_id,
+       r.approver_employee_id,
+       e.name AS approver_name,
+       e.approval_limit,
+       CASE
+         WHEN r.requester_employee_id = r.approver_employee_id THEN 'Self-approval'
+         WHEN e.id IS NULL THEN 'Missing approver'
+         WHEN r.amount &gt; e.approval_limit THEN 'Approval limit exceeded'
+         ELSE 'Pass'
+       END AS test_result
+FROM requisitions r
+LEFT JOIN employees e ON r.approver_employee_id = e.id
+WHERE r.requester_employee_id = r.approver_employee_id
+   OR e.id IS NULL
+   OR r.amount &gt; e.approval_limit
+ORDER BY r.id;</code></pre>
+        </details>
+      </article>
+
+      <article class="test" id="r2">
+        <div class="test-head">
+          <h3>R2 · Three-way match exceptions</h3>
+          <span class="count">57 possible exceptions in 310 records</span>
+        </div>
+        <dl class="rows">
+          <dt>Rule</dt><dd>Purchase orders, receipts, and vendor invoices should be compared and matched before payment. Any difference outside a set tolerance should have documented authorization.</dd>
+          <dt>Population</dt><dd>The <code>invoice_matches</code> table, 310 records.</dd>
+          <dt>Result</dt><dd>57 of the 310 records had quantity differences above 0.001, and none of the 57 had an exception note. No records were marked as unmatched.</dd>
+          <dt>Evidence</dt><dd>The query compared quantities ordered, received, and invoiced, and checked the <code>matched</code> and <code>exception_note</code> fields.</dd>
+          <dt>What it does and doesn’t establish</dt><dd>It establishes 57 possible exceptions. It doesn’t establish whether the differences exceed the tolerance or were authorized some other way.</dd>
+          <dt>Evidence that would confirm it</dt><dd>Purchase orders, receiving reports, invoices, change requests, the tolerance policy, and approvals.</dd>
+        </dl>
+        <details>
+          <summary>Show query</summary>
+<pre><code>SELECT COUNT(*) AS total_matches,
+       SUM(CASE WHEN matched = 0 THEN 1 ELSE 0 END) AS unmatched_records,
+       SUM(CASE
+             WHEN ABS(po_qty - receipt_qty) &gt; 0.001
+               OR ABS(receipt_qty - invoice_qty) &gt; 0.001
+             THEN 1 ELSE 0
+           END) AS quantity_discrepancies,
+       SUM(CASE
+             WHEN (ABS(po_qty - receipt_qty) &gt; 0.001
+                   OR ABS(receipt_qty - invoice_qty) &gt; 0.001)
+              AND (exception_note IS NULL OR TRIM(exception_note) = '')
+             THEN 1 ELSE 0
+           END) AS discrepancies_without_notes
+FROM invoice_matches;</code></pre>
+        </details>
+      </article>
+
+      <article class="test" id="r3">
+        <div class="test-head">
+          <h3>R3 · Vendor overpayments</h3>
+          <span class="count">0 overpayments in 310 invoices</span>
+        </div>
+        <dl class="rows">
+          <dt>Rule</dt><dd>Total payments applied to a vendor invoice shouldn’t exceed the billed amount.</dd>
+          <dt>Population</dt><dd>310 records from the <code>vendor_invoices</code> table, compared against the matching <code>payment_applications</code> records.</dd>
+          <dt>Result</dt><dd>No overpayments found across all 310 invoices.</dd>
+          <dt>Evidence</dt><dd>The query summed all payments applied to each invoice and compared the total with the recorded invoice amount. No significant differences were found.</dd>
+          <dt>What it does and doesn’t establish</dt><dd>It supports the conclusion that invoice-payment limits were effective, but it doesn’t show whether payments were legitimate or whether duplicate transactions happened.</dd>
+          <dt>Evidence that would confirm it</dt><dd>Invoices, payment records, bank statements, and accounts payable reconciliations.</dd>
+        </dl>
+        <details>
+          <summary>Show query</summary>
+<pre><code>SELECT COUNT(*) AS invoices_tested,
+       SUM(CASE
+             WHEN (SELECT COALESCE(SUM(pa.applied_amount), 0)
+                   FROM payment_applications pa
+                   WHERE pa.vendor_invoice_id = vi.id) &gt; vi.amount_total + 0.01
+             THEN 1 ELSE 0
+           END) AS overpaid_invoices
+FROM vendor_invoices vi;</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="controls">
+      <h2>Risk and control map</h2>
+      <div class="table-scroll">
+        <table class="map-table">
+          <thead>
+            <tr><th>Risk</th><th>What could go wrong</th><th>Control meant to address it</th><th>Type</th><th>COSO component</th><th>Design assessment</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R1</td>
+              <td>Unauthorized purchase approval could lead to spending without proper authority.</td>
+              <td>Require a different approver with enough authority for the requisition.</td>
+              <td>Preventive, if enforced before approval</td>
+              <td>Control Activities</td>
+              <td>Addresses self-approval and authority limits if enforced. No exceptions among 291 requisitions. Verify the approval policy, logs, and any missing amounts or limits.</td>
+            </tr>
+            <tr>
+              <td>R2</td>
+              <td>Unresolved differences between orders, receipts, and invoices could lead to incorrect payments.</td>
+              <td>Compare the three documents and require authorized, documented resolution of differences outside the approved tolerance.</td>
+              <td>Detective; a payment hold would make it preventive</td>
+              <td>Control Activities</td>
+              <td>Works if the tolerance and review process are clear. 57 of 310 records had differences above 0.001 and no note. Confirm the policy tolerance, supporting approvals, and any missing quantities.</td>
+            </tr>
+            <tr>
+              <td>R3</td>
+              <td>Payments applied to an invoice could exceed the amount owed.</td>
+              <td>Compare total applied payments to the invoice amount and block or investigate excess payments.</td>
+              <td>Preventive if blocked; detective if reviewed afterward</td>
+              <td>Control Activities</td>
+              <td>Addresses overpayments when the data are complete. No invoice exceeded its total by more than $0.01. Confirm missing amounts and whether a payment block actually exists.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="eyebrow" style="margin-top:14px">Trust Services criteria were not determined for these risks.</p>
+    </section>
+
+    <section id="recommendations">
+      <h2>Recommendations</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Risk</th><th>Finding</th><th>Recommended control</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R1</td>
+              <td>No unauthorized approvals were found.</td>
+              <td>Keep the approval limits and the separation between requester and approver.</td>
+              <td>Preventive</td>
+            </tr>
+            <tr>
+              <td>R2</td>
+              <td>57 of 310 records showed a quantity difference without an accompanying note.</td>
+              <td>Require a documented explanation for any difference, and review flagged differences monthly.</td>
+              <td>Detective</td>
+            </tr>
+            <tr>
+              <td>R3</td>
+              <td>No overpayments were found.</td>
+              <td>Keep the limit that prevents payments from exceeding invoice amounts.</td>
+              <td>Preventive</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="open">
+      <h2>Open questions</h2>
+      <div class="notes">
+        <div class="note">
+          <h3>Segregation of duties</h3>
+          <p>The requester and approver should be different employees, and the analysis found no self-approvals. The team still needs to confirm who records invoices, who approves payments, and who has custody of cash. Without that information, other conflicts can’t be assessed.</p>
+        </div>
+        <div class="note">
+          <h3>Policy exceptions or loopholes</h3>
+          <p>The available documents don’t identify an approved exception or loophole. The 57 quantity differences had no note, but approvals may be recorded elsewhere. The team should confirm the actual tolerance and review the supporting approvals before concluding that a policy was violated.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>Talking Bird (Parrot) · BUS 3319 Engagement 3 · Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</footer>
+  </main>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('dots');
+      var total = 310, flagged = 57, html = '';
+      // spread the 57 highlighted dots evenly through the grid
+      var marks = {};
+      for (var k = 0; k < flagged; k++) marks[Math.floor((k + 0.5) * total / flagged)] = true;
+      for (var i = 0; i < total; i++) html += '<span' + (marks[i] ? ' class="x"' : '') + '></span>';
+      grid.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
