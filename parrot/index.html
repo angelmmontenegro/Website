@@ -107,7 +107,7 @@
     th, td { padding: 14px 16px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
     th { font-size: 12px; font-weight: 500; color: var(--muted); }
     td:first-child, th:first-child { white-space: nowrap; font-weight: 600; }
-    .map-table { min-width: 860px; }
+    .map-table { min-width: 980px; }
 
     .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .note { padding: 22px; background: var(--soft); border-radius: 4px; }
@@ -143,7 +143,7 @@
     <section id="top">
       <p class="eyebrow">BUS 3319 · Data Analytics and Accounting Information Systems · Engagement 3</p>
       <h1>Talking Bird (Parrot)<br>Expenditure cycle review</h1>
-      <p class="lede">A Z-Change consulting engagement. We tested three expenditure-cycle risks with SQL, assessed the controls behind them, and made a recommendation for each.</p>
+      <p class="lede">A Z-Change consulting engagement. We tested three expenditure-cycle risks with SQL, assessed the controls behind them, and made a recommendation for each. Two controls held up. One needs follow-up: 57 quantity differences have no explanation on file.</p>
       <dl class="meta">
         <div><dt>Team</dt><dd>Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</dd></div>
         <div><dt>Transaction cycle</dt><dd>Expenditure</dd></div>
@@ -169,7 +169,7 @@
         <div class="result">
           <div class="id">R3 · Vendor overpayments</div>
           <div class="big">0 <small>of 310</small></div>
-          <p class="what">invoices were overpaid</p>
+          <p class="what">invoices were overpaid by more than $0.01</p>
           <span class="tag pass">No exceptions</span>
         </div>
       </div>
@@ -179,6 +179,7 @@
         <div class="dots-key">
           <span><i style="background:var(--flag)"></i>57 quantity differences with no note (18%)</span>
           <span><i style="background:#d9d9d9"></i>253 other records</span>
+          <span>The grid shows the count only, not which records or their order.</span>
         </div>
       </div>
     </section>
@@ -289,7 +290,7 @@ FROM vendor_invoices vi;</code></pre>
       <div class="table-scroll">
         <table class="map-table">
           <thead>
-            <tr><th>Risk</th><th>What could go wrong</th><th>Control meant to address it</th><th>Type</th><th>COSO component</th><th>Design assessment</th></tr>
+            <tr><th>Risk</th><th>What could go wrong</th><th>Control meant to address it</th><th>Type</th><th>COSO component</th><th>Design assessment</th><th>Source</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -299,6 +300,7 @@ FROM vendor_invoices vi;</code></pre>
               <td>Preventive, if enforced before approval</td>
               <td>Control Activities</td>
               <td>Addresses self-approval and authority limits if enforced. No exceptions among 291 requisitions. Verify the approval policy, logs, and any missing amounts or limits.</td>
+              <td>Test 1; Recommendation R1</td>
             </tr>
             <tr>
               <td>R2</td>
@@ -307,6 +309,7 @@ FROM vendor_invoices vi;</code></pre>
               <td>Detective; a payment hold would make it preventive</td>
               <td>Control Activities</td>
               <td>Works if the tolerance and review process are clear. 57 of 310 records had differences above 0.001 and no note. Confirm the policy tolerance, supporting approvals, and any missing quantities.</td>
+              <td>Test 2; Recommendation R2</td>
             </tr>
             <tr>
               <td>R3</td>
@@ -315,6 +318,7 @@ FROM vendor_invoices vi;</code></pre>
               <td>Preventive if blocked; detective if reviewed afterward</td>
               <td>Control Activities</td>
               <td>Addresses overpayments when the data are complete. No invoice exceeded its total by more than $0.01. Confirm missing amounts and whether a payment block actually exists.</td>
+              <td>Test 3; Recommendation R3</td>
             </tr>
           </tbody>
         </table>
