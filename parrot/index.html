@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:,">
-  <title>Talking Bird (Parrot) — Engagement 3</title>
+  <title>Talking Bird (Parrot) — Expenditure Cycle Synthesis</title>
   <style>
     :root {
       color-scheme: light;
@@ -113,6 +113,16 @@
     .note { padding: 22px; background: var(--soft); border-radius: 4px; }
     .note p { margin-top: 8px; }
 
+    /* vendor bars */
+    .bars { margin-top: 30px; display: grid; gap: 16px; }
+    .bar-row { display: grid; grid-template-columns: 230px minmax(0, 1fr) 92px; align-items: center; gap: 16px; font-size: 14px; }
+    .bar-row .amt { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .bar-track { background: var(--soft); height: 14px; }
+    .bar-fill { height: 100%; background: var(--ink); }
+    .bar-fill.muted { background: var(--muted); }
+    .bar-fill.light { background: #d9d9d9; }
+    .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; }
+
     footer { margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
 
     @media (max-width: 760px) {
@@ -124,6 +134,7 @@
       .rows { grid-template-columns: 1fr; gap: 4px; }
       .rows dd { margin-bottom: 12px; }
       .dots { gap: 3px; }
+      .bar-row { grid-template-columns: 128px minmax(0, 1fr) 76px; gap: 10px; }
     }
   </style>
 </head>
@@ -131,24 +142,127 @@
   <header class="route-bar">
     <a href="/">← angel montenegro</a>
     <nav aria-label="Sections">
+      <a href="#cycle">the cycle</a>
+      <a href="#analytics">analytics</a>
       <a href="#results">results</a>
       <a href="#tests">tests</a>
       <a href="#controls">controls</a>
       <a href="#recommendations">recommendations</a>
+      <a href="#insight">insight</a>
       <a href="#open">open questions</a>
+      <a href="#takeaways">takeaways</a>
     </nav>
   </header>
 
   <main class="page">
     <section id="top">
-      <p class="eyebrow">BUS 3319 · Data Analytics and Accounting Information Systems · Engagement 3</p>
+      <p class="eyebrow">BUS 3319 · Data Analytics and Accounting Information Systems · Engagements 1–3 · Transaction Cycle Synthesis</p>
       <h1>Talking Bird (Parrot)<br>Expenditure cycle review</h1>
-      <p class="lede">A Z-Change consulting engagement. We tested three expenditure-cycle risks with SQL, assessed the controls behind them, and made a recommendation for each. Two controls held up. One needs follow-up: 57 quantity differences have no explanation on file.</p>
+      <p class="lede">A Z-Change consulting engagement. Across three engagements we mapped how the expenditure cycle works, analyzed where the purchasing money goes, and tested whether the process, the controls, and the information can be trusted. Two controls held up. One needs follow-up: 57 quantity differences have no explanation on file.</p>
       <dl class="meta">
         <div><dt>Team</dt><dd>Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</dd></div>
-        <div><dt>Transaction cycle</dt><dd>Expenditure</dd></div>
+        <div><dt>Transaction cycle</dt><dd>Expenditure (procure-to-pay)</dd></div>
         <div><dt>Risks tested</dt><dd>Unauthorized approvals, three-way match exceptions, vendor overpayments</dd></div>
       </dl>
+    </section>
+
+    <section id="cycle">
+      <h2>The expenditure cycle</h2>
+      <p style="max-width:640px">Engagement 1 mapped how the cycle works as a system. The expenditure cycle turns a department's need into goods received, a payable the company can prove, and a payment made once, to the right vendor, for goods that were ordered and actually received. It runs in seven steps, and every step leaves a database record, which is what lets each step be verified instead of assumed.</p>
+      <div class="table-scroll" style="margin-top:28px">
+        <table>
+          <thead>
+            <tr><th>Step</th><th>What happens</th><th>Record created</th><th>General ledger effect</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 · Purchase requisition</td>
+              <td>The requesting department records its need, and an approver approves it within the approver's Delegation of Authority limit. Requests above the limit are escalated, not released.</td>
+              <td>requisitions · 291</td>
+              <td>None. Nothing has been ordered and no obligation exists yet.</td>
+            </tr>
+            <tr>
+              <td>2 · Purchase order</td>
+              <td>Procurement selects an approved vendor and issues the order, naming the vendor, the items, the quantities, and the prices. A purchase order is a commitment, not a transaction.</td>
+              <td>purchase_orders and purchase_order_lines · 310 orders, 732 lines</td>
+              <td>None.</td>
+            </tr>
+            <tr>
+              <td>3 · Goods receipt</td>
+              <td>The warehouse counts and inspects what actually arrived and records the quantity received. Custody of the goods transfers to the company, and the separate receipt date is what later makes cutoff testing possible.</td>
+              <td>receipts · 310</td>
+              <td>None.</td>
+            </tr>
+            <tr>
+              <td>4 · Vendor invoice</td>
+              <td>The vendor bills the company, and accounts payable records the invoice once it can be matched. This is the first step that moves the general ledger.</td>
+              <td>vendor_invoices · 310</td>
+              <td>Debit Inventory, or Expense for services; credit Accounts Payable, account 211000.</td>
+            </tr>
+            <tr>
+              <td>5 · Three-way match</td>
+              <td>Accounts payable compares the quantity ordered, the quantity received, and the quantity billed. Only a matched invoice is cleared for payment. The match table is the only table in the cycle that holds all three quantities side by side.</td>
+              <td>invoice_matches · 310</td>
+              <td>None.</td>
+            </tr>
+            <tr>
+              <td>6 · Payment</td>
+              <td>Treasury pays the approved bill when due. Each payment is applied to one specific matched, open invoice, and that invoice can be cleared only once, which is the structural defence against paying the same bill twice.</td>
+              <td>payment_applications · 267</td>
+              <td>Debit Accounts Payable, account 211000; credit Bank.</td>
+            </tr>
+            <tr>
+              <td>7 · Reconciliation</td>
+              <td>At the close, an independent reconciler ties the accounts payable control account to the vendor subledger, vendor by vendor. In this data the control account of $97,437,207.98 agrees exactly with the sum of the vendor balances, a difference of zero across the 19 vendors who carry a balance.</td>
+              <td>General ledger and vendor subledger</td>
+              <td>None. The reconciliation checks the postings rather than adding new ones.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="max-width:640px;margin-top:22px">Only two of the seven steps move the general ledger, the vendor invoice and the payment. Everything before the invoice is a commitment or a custody event, which is why the receipt date, not the order date, decides the period a payable belongs to.</p>
+      <div class="notes" style="margin-top:28px">
+        <div class="note">
+          <h3>One clean trace</h3>
+          <p>Purchase order P00193, to SonicWave Audio, for 5,000 units of a bone-conduction speaker component, $63,600 in total. Ordered 5,000 units, received 5,000, billed 5,000: the three-way match agrees on all three quantities, and the invoice is cleared for payment. One record, followed through four tables, shows the whole chain working end to end.</p>
+        </div>
+        <div class="note">
+          <h3>Segregation of duties</h3>
+          <p>The department that needs the goods does not order them. The warehouse that receives them does not record the payable. Accounts payable, which records the payable, does not hold the cash. No one person can order, receive, record, and pay, so a false purchase cannot travel the whole cycle inside one pair of hands.</p>
+        </div>
+        <div class="note">
+          <h3>A match is a comparison, not a verdict</h3>
+          <p>Purchase order P00198, also to SonicWave Audio: 5,000 units ordered and 5,000 received, but the vendor billed only 4,824.40 units, $61,366.37, and the match was accepted. That is correct if a documented change order authorized the reduced billing, and an error if the quantities were recorded wrong. The data alone cannot tell us which, and that question is exactly what Engagement 3 went back to test.</p>
+        </div>
+        <div class="note">
+          <h3>The reconciliation proves agreement, not completeness</h3>
+          <p>The control account tying exactly to the vendor subledger shows the recorded payables add up. It cannot show a payable that was never recorded in the first place. If an invoice was never entered, the tie still holds while the liability is understated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="analytics">
+      <h2>Where the purchasing money goes</h2>
+      <p style="max-width:640px">Engagement 2 asked what the data tells management. Our question: for Z-Change's reporting period from August 2023 to August 2026, which vendors had the highest total purchase order values, what percentage of total purchase order value was concentrated among the top three and the top five vendors, and how did purchasing change between fiscal year 2025 and fiscal year 2026?</p>
+      <p style="max-width:640px;margin-top:16px">Total purchase order value was $115,392,543.19, across 310 purchase orders and 21 vendors. The top three vendors account for 54.24 percent of that value, and the top five for 66.61 percent, more than the other sixteen vendors combined. Purchase order value grew 10.79 percent from fiscal year 2025 to fiscal year 2026. Every figure was computed with Structured Query Language from the purchase_orders table and checked a second way: the grouped totals were tied back to the ungrouped total of all 310 purchase orders, and the four fiscal years sum to the same total.</p>
+      <div class="bars" role="img" aria-label="Share of total purchase order value by vendor: ClearView Optics 23.50 percent, Apex Titanium Works 16.58 percent, SiliconEdge Semiconductors 14.16 percent, CircuitForge Manufacturing 6.67 percent, VoltCore Energy 5.70 percent, all other sixteen vendors combined 33.39 percent">
+        <div class="bar-row"><span>ClearView Optics<span class="amt">$27,121,282.32</span></span><span class="bar-track"><span class="bar-fill" style="display:block;width:70.4%"></span></span><span class="val">23.50%</span></div>
+        <div class="bar-row"><span>Apex Titanium Works<span class="amt">$19,127,643.91</span></span><span class="bar-track"><span class="bar-fill" style="display:block;width:49.6%"></span></span><span class="val">16.58%</span></div>
+        <div class="bar-row"><span>SiliconEdge Semiconductors<span class="amt">$16,337,213.62</span></span><span class="bar-track"><span class="bar-fill" style="display:block;width:42.4%"></span></span><span class="val">14.16%</span></div>
+        <div class="bar-row"><span>CircuitForge Manufacturing<span class="amt">$7,697,899.57</span></span><span class="bar-track"><span class="bar-fill muted" style="display:block;width:20.0%"></span></span><span class="val">6.67%</span></div>
+        <div class="bar-row"><span>VoltCore Energy<span class="amt">$6,575,539.46</span></span><span class="bar-track"><span class="bar-fill muted" style="display:block;width:17.1%"></span></span><span class="val">5.70%</span></div>
+        <div class="bar-row"><span>All other 16 vendors combined<span class="amt">$38,532,964.31</span></span><span class="bar-track"><span class="bar-fill light" style="display:block;width:100%"></span></span><span class="val">33.39%</span></div>
+      </div>
+      <div class="notes" style="margin-top:32px">
+        <div class="note">
+          <h3>Why this analysis matters</h3>
+          <p>Spending concentration: two thirds of every purchasing dollar flows to five of 21 vendors, so those five relationships carry most of the company's supply risk. Cost drivers: ranking vendors by value shows where price changes, contract terms, and volume actually move the total. Vendor dependency: a vendor holding 23.50 percent of all purchasing, like ClearView Optics, is a dependency to manage deliberately, not discover during a shortage. Better decisions: knowing purchasing grew 10.79 percent in a year lets management ask whether the growth came from prices or from demand before setting strategy.</p>
+        </div>
+        <div class="note">
+          <h3>What it does not show</h3>
+          <p>Concentration is not, by itself, a problem. It can reflect deliberate contracts with strong suppliers, so the analysis flags where to look rather than delivering a verdict. Purchase orders are not payments, so this measures what was ordered, not what was ultimately paid. And the 10.79 percent increase does not say whether prices rose, demand rose, or both. Our recommendation: review the relationships with the top vendors to understand the dependency risk, and investigate what drove the fiscal year 2026 increase before changing purchasing strategy.</p>
+        </div>
+      </div>
     </section>
 
     <section id="results">
@@ -347,6 +461,18 @@ FROM vendor_invoices vi;</code></pre>
               <td>Detective</td>
             </tr>
             <tr>
+              <td>R2</td>
+              <td>An invoice with an unresolved quantity difference can still be paid.</td>
+              <td>Add a payment hold: an invoice with an unresolved quantity difference cannot be paid until the difference is explained and authorized.</td>
+              <td>Preventive</td>
+            </tr>
+            <tr>
+              <td>R2</td>
+              <td>The 57 differences are still unexplained.</td>
+              <td>Work through the 57 open differences: confirm the approved tolerance, find the supporting approvals where they exist, and correct the records where the quantities were simply recorded wrong.</td>
+              <td>Corrective</td>
+            </tr>
+            <tr>
               <td>R3</td>
               <td>No overpayments were found.</td>
               <td>Keep the limit that prevents payments from exceeding invoice amounts.</td>
@@ -354,6 +480,25 @@ FROM vendor_invoices vi;</code></pre>
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section id="insight">
+      <h2>The cross-cutting insight</h2>
+      <p class="lede" style="color:var(--ink);margin-top:0">Where the system enforces the rule, the rule holds. Where the rule depends on a person writing something down, it does not.</p>
+      <div class="notes" style="margin-top:28px">
+        <div class="note">
+          <h3>Enforced by design</h3>
+          <p>Approval separation is built into the data itself: the requester and the approver are different fields, checked across all 291 requisitions, with zero exceptions. A payment can be applied to a matched invoice only once, and across 310 invoices not one was overpaid.</p>
+        </div>
+        <div class="note">
+          <h3>Dependent on documentation</h3>
+          <p>The three-way match compares quantities, but nothing in the system requires anyone to explain a difference. The result is 57 differences with no note: the comparison happened, the reasoning was never recorded.</p>
+        </div>
+        <div class="note">
+          <h3>Why it matters more, not less, after Engagement 2</h3>
+          <p>Two thirds of purchasing runs through five vendors. The larger the vendor, the larger the orders moving through the match, so the documentation gap sits exactly where the money is concentrated.</p>
+        </div>
       </div>
     </section>
 
@@ -371,7 +516,18 @@ FROM vendor_invoices vi;</code></pre>
       </div>
     </section>
 
-    <footer>Talking Bird (Parrot) · BUS 3319 Engagement 3 · Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</footer>
+    <section id="takeaways">
+      <h2>Key takeaways</h2>
+      <dl class="rows">
+        <dt>Prove the payable before paying it</dt><dd>Seven steps, two general ledger entries, and one signature control, the three-way match, where the proof either holds or does not.</dd>
+        <dt>Test the proof, do not just describe it</dt><dd>Because every step leaves a record, we tested all 291 requisitions, all 310 matches, and all 310 invoices instead of sampling and hoping.</dd>
+        <dt>Two of the three controls held completely</dt><dd>No self-approved requisitions, no approvals over a limit, and no overpaid invoices, across the entire population.</dd>
+        <dt>The weakness is documentation, not design</dt><dd>57 quantity differences were compared by the system and explained by no one. The control framework is sound; the habit of recording the reasoning is what is missing.</dd>
+        <dt>Concentration raises the stakes</dt><dd>With 66.61 percent of purchasing in five vendors, disciplined matching and documented exceptions matter most exactly where the largest amounts move.</dd>
+      </dl>
+    </section>
+
+    <footer>Talking Bird (Parrot) · BUS 3319 · Engagements 1–3 · Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</footer>
   </main>
 
   <script>
