@@ -169,6 +169,16 @@
     <section id="cycle">
       <h2>The expenditure cycle</h2>
       <p style="max-width:640px">Engagement 1 mapped how the cycle works as a system. The expenditure cycle turns a department's need into goods received, a payable the company can prove, and a payment made once, to the right vendor, for goods that were ordered and actually received. It runs in seven steps, and every step leaves a database record, which is what lets each step be verified instead of assumed.</p>
+      <div class="notes" style="margin-top:28px">
+        <div class="note">
+          <h3>Why the proof matters financially</h3>
+          <p>Accounts payable is a liability. If a payable is never recorded, liabilities are understated and income is overstated, so every payable in this cycle has to be traceable back to an approved order and a real receipt. Every step exists to build that proof: the company should pay once, pay the right vendor, and pay only for goods that were ordered and actually received.</p>
+        </div>
+        <div class="note">
+          <h3>The mirror of revenue</h3>
+          <p>The revenue cycle gives goods and receives cash. The expenditure cycle is its mirror image: it receives goods and gives cash, and it feeds the components it buys into production and every posting into the general ledger.</p>
+        </div>
+      </div>
       <div class="table-scroll" style="margin-top:28px">
         <table>
           <thead>
@@ -221,6 +231,15 @@
         </table>
       </div>
       <p style="max-width:640px;margin-top:22px">Only two of the seven steps move the general ledger, the vendor invoice and the payment. Everything before the invoice is a commitment or a custody event, which is why the receipt date, not the order date, decides the period a payable belongs to.</p>
+      <h3 style="margin-top:36px">Connecting the process to the data</h3>
+      <dl class="rows" style="margin-top:18px">
+        <dt>Requisitions</dt><dd>Verify that spending was requested and approved before anyone ordered anything.</dd>
+        <dt>Purchase orders and order lines</dt><dd>Verify what was committed, to which vendor, and at what price.</dd>
+        <dt>Receipts</dt><dd>Verify what physically arrived, and when, which supports existence and cutoff.</dd>
+        <dt>Vendor invoices</dt><dd>Verify what the company was billed and what was recorded as a payable.</dd>
+        <dt>Invoice matches</dt><dd>Verify that ordered, received, and billed quantities were compared before payment.</dd>
+        <dt>Payment applications</dt><dd>Verify that each payment went to one specific invoice, and only once.</dd>
+      </dl>
       <div class="notes" style="margin-top:28px">
         <div class="note">
           <h3>One clean trace</h3>
@@ -457,7 +476,7 @@ FROM vendor_invoices vi;</code></pre>
             <tr>
               <td>R2</td>
               <td>57 of 310 records showed a quantity difference without an accompanying note.</td>
-              <td>Require a documented explanation for any difference, and review flagged differences monthly.</td>
+              <td>Require a documented explanation for every quantity difference between the purchase order, the goods receipt, and the vendor invoice, recorded on the match itself rather than somewhere else, and review flagged differences monthly.</td>
               <td>Detective</td>
             </tr>
             <tr>
@@ -473,9 +492,15 @@ FROM vendor_invoices vi;</code></pre>
               <td>Corrective</td>
             </tr>
             <tr>
+              <td>R1</td>
+              <td>Who records invoices, who approves payments, and who holds custody of cash is still unconfirmed.</td>
+              <td>Confirm who records vendor invoices, who approves payments, and who holds custody of cash, so the remaining segregation of duties questions can be closed.</td>
+              <td>Corrective</td>
+            </tr>
+            <tr>
               <td>R3</td>
               <td>No overpayments were found.</td>
-              <td>Keep the limit that prevents payments from exceeding invoice amounts.</td>
+              <td>Keep the limit preventing payments applied to an invoice from exceeding the amount billed, and confirm the system blocks an excess rather than only reporting it.</td>
               <td>Preventive</td>
             </tr>
           </tbody>
