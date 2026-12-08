@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:,">
-  <title>Talking Bird (Parrot) — Expenditure Cycle Synthesis</title>
+  <title>The Expenditure Cycle, End to End — Talking Bird (Parrot)</title>
   <style>
     :root {
       color-scheme: light;
@@ -15,8 +15,10 @@
       --muted: #616161;
       --rule: #e3e3e3;
       --soft: #f5f5f5;
-      --flag: #d2362c;
+      --flag: #c8352b;
+      --flag-soft: #fbe9e7;
       --pass: #1f7a4d;
+      --pass-soft: #e6f2ec;
       --focus: #0066cc;
       --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -29,7 +31,7 @@
       color: var(--ink);
       font-family: var(--sans);
       font-size: 16px;
-      line-height: 1.45;
+      line-height: 1.5;
       letter-spacing: -.012em;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -37,6 +39,8 @@
     a, button { color: inherit; font: inherit; }
     a { text-underline-offset: .22em; }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
 
     .route-bar {
       position: sticky; top: 0; z-index: 10;
@@ -53,88 +57,132 @@
     .route-bar nav a { white-space: nowrap; color: var(--muted); }
     .route-bar nav a:hover { color: var(--ink); }
 
-    .page { max-width: 1040px; margin: 0 auto; padding: 0 50px 150px; }
-    section { padding: 88px 0 0; scroll-margin-top: 48px; }
+    .page { max-width: 1080px; margin: 0 auto; padding: 0 50px 150px; }
+    section { padding: 96px 0 0; scroll-margin-top: 48px; }
+    .block { margin-top: 56px; }
 
-    .eyebrow { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-    h1 { margin: 0; font-size: clamp(38px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; }
-    h2 { margin: 0 0 28px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -.025em; font-weight: 600; }
-    h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.015em; font-weight: 600; }
-    p { margin: 0; }
-    .lede { margin-top: 22px; max-width: 640px; font-size: 19px; color: var(--muted); }
+    .eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow.green { color: var(--pass); }
+    h1 { margin: 0; font-size: clamp(40px, 6.6vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; }
+    h2 { margin: 0 0 26px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; letter-spacing: -.025em; font-weight: 600; }
+    h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.012em; font-weight: 600; }
+    .lede { margin-top: 22px; max-width: 700px; font-size: 20px; line-height: 1.45; color: var(--muted); }
+    .intro { max-width: 760px; margin-bottom: 26px; font-size: 17px; }
 
-    .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--ink); }
+    .meta { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 24px; margin-top: 46px; padding-top: 20px; border-top: 1px solid var(--ink); }
     .meta dt { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
     .meta dd { margin: 0; }
+    .meta a { white-space: nowrap; }
+    .pillars { margin-top: 26px; font-size: 13px; font-weight: 600; color: var(--pass); }
 
-    /* results */
-    .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .result { padding: 22px; border: 1px solid var(--rule); border-radius: 4px; }
-    .result .id { font-size: 13px; color: var(--muted); }
-    .result .big { margin: 10px 0 4px; font-size: 52px; line-height: 1; letter-spacing: -.04em; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .result .big small { font-size: 20px; color: var(--muted); font-weight: 500; letter-spacing: -.01em; }
+    .two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .points li { position: relative; padding-left: 18px; }
+    .points li + li { margin-top: 14px; }
+    .points li::before { content: "▸"; position: absolute; left: 0; top: 0; font-size: 12px; line-height: 2; }
+    .points b { font-weight: 600; }
+    .aside { padding: 22px; background: var(--soft); border-radius: 4px; font-size: 15px; }
+    .aside.red { background: var(--flag-soft); }
+    .aside .eyebrow { margin-bottom: 10px; }
+    .aside.red .eyebrow { color: var(--flag); }
+    .aside p + p { margin-top: 10px; }
+    .aside .stat-list li { padding: 7px 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+    .aside .stat-list li:last-child { border-bottom: 0; }
+    .aside .stat-list b { font-weight: 600; }
+    .small { font-size: 13px; color: var(--muted); }
+    .aside .small { margin-top: 12px; }
+    .note { margin-top: 22px; padding-left: 14px; border-left: 3px solid var(--pass); font-size: 15px; }
+    .note b { color: var(--pass); }
+
+    .steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .step { position: relative; padding: 16px 14px 18px; background: var(--soft); border-radius: 4px; font-size: 14px; line-height: 1.45; }
+    .step .n { display: block; font-size: 12px; color: var(--muted); }
+    .step h3 { margin: 4px 0 8px; font-size: 16px; }
+    .step .gl { display: inline-block; margin-top: 10px; padding: 2px 7px; border-radius: 3px; font-size: 11px; font-weight: 600; background: #fff; color: var(--muted); }
+    .step.posts { background: var(--pass-soft); }
+    .step.posts .gl { color: var(--pass); }
+    .step .rec { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .step-detail { margin-top: 22px; }
+    .step-detail summary, details.q summary { cursor: pointer; font-size: 14px; width: max-content; list-style: none; }
+    .step-detail summary::-webkit-details-marker, details.q summary::-webkit-details-marker { display: none; }
+    .step-detail summary::before, details.q summary::before { content: "+ "; }
+    .step-detail[open] summary::before, details.q[open] summary::before { content: "− "; }
+    .step-detail ol { margin-top: 16px; display: grid; gap: 14px; }
+    .step-detail li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; }
+    .step-detail li b { font-weight: 600; }
+
+    .question { max-width: 820px; margin-bottom: 30px; font-size: 19px; font-style: italic; line-height: 1.45; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stat { padding: 20px; border: 1px solid var(--rule); border-radius: 4px; }
+    .stat .big { font-size: 34px; line-height: 1.05; letter-spacing: -.035em; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .stat p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    .bars { display: grid; gap: 14px; max-width: 900px; }
+    .bar { display: grid; grid-template-columns: 240px minmax(0, 1fr) 74px; gap: 18px; align-items: center; }
+    .bar .who b { display: block; font-weight: 600; font-size: 15px; }
+    .bar .who span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bar .track { height: 18px; }
+    .bar .fill { height: 100%; background: var(--ink); border-radius: 2px; }
+    .bar.top5 .fill { background: #6f6f6f; }
+    .bar.rest .fill { background: #cfcfcf; }
+    .bar .pct { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bars-key { margin-top: 16px; }
+
+    .limits h3 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+    .limits .red h3 { color: var(--flag); }
+
+    .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 22px; border: 1px solid var(--rule); border-radius: 4px; font-size: 15px; }
+    .card .id { font-size: 13px; color: var(--muted); }
+    .card h3 { margin-top: 4px; }
+    .card dl { margin: 14px 0 0; }
+    .card dt { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .card dt.ctrl { color: var(--pass); }
+    .card dd { margin: 2px 0 12px; }
+    .card dd:last-child { margin-bottom: 0; }
+    .result .pop { margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .result .big { margin: 14px 0 2px; font-size: 52px; line-height: 1; letter-spacing: -.04em; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--pass); }
     .result.flag .big { color: var(--flag); }
-    .result .what { font-size: 15px; }
-    .tag { display: inline-block; margin-top: 14px; padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: 600; }
-    .tag.pass { background: #e6f2ec; color: var(--pass); }
-    .tag.flag { background: #fbe9e7; color: var(--flag); }
+    .result .label { font-weight: 600; color: var(--pass); }
+    .result.flag .label { color: var(--flag); }
+    .result p.body { margin-top: 12px; }
+    details.q { margin-top: 16px; }
+    pre { margin: 10px 0 0; padding: 14px; overflow-x: auto; background: var(--soft); border-radius: 4px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; }
 
-    .dots-wrap { margin-top: 40px; }
+    .dots-wrap { margin-top: 36px; }
     .dots { display: grid; grid-template-columns: repeat(31, 1fr); gap: 5px; max-width: 620px; }
     .dots span { aspect-ratio: 1; border-radius: 50%; background: #d9d9d9; }
     .dots span.x { background: var(--flag); }
-    .dots-key { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .dots-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13px; color: var(--muted); }
     .dots-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 
-    /* tests */
-    .test { padding: 34px 0; border-top: 1px solid var(--rule); }
-    .test:first-of-type { border-top: 1px solid var(--ink); }
-    .test-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-    .test-head .count { font-size: 15px; font-variant-numeric: tabular-nums; }
-    .rows { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px 28px; }
-    .rows dt { font-size: 13px; color: var(--muted); padding-top: 2px; }
-    .rows dd { margin: 0; }
-    details { margin-top: 22px; }
-    summary { cursor: pointer; font-size: 14px; width: max-content; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::before { content: "+ "; }
-    details[open] summary::before { content: "− "; }
-    pre { margin: 12px 0 0; padding: 18px; overflow-x: auto; background: var(--soft); border-radius: 4px; font-family: var(--mono); font-size: 13px; line-height: 1.55; }
+    .insight { max-width: 860px; margin-bottom: 34px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.28; letter-spacing: -.02em; font-weight: 600; }
 
-    /* tables */
-    .table-scroll { overflow-x: auto; border-top: 1px solid var(--ink); }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 14px 16px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
-    th { font-size: 12px; font-weight: 500; color: var(--muted); }
-    td:first-child, th:first-child { white-space: nowrap; font-weight: 600; }
-    .map-table { min-width: 980px; }
+    .recs .card h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+    .recs .card .sub { margin: 2px 0 16px; font-size: 13px; font-style: italic; color: var(--muted); }
+    .recs .det h3 { color: var(--pass); }
+    .recs .corr h3 { color: var(--flag); }
+    .recs .points li + li { margin-top: 12px; }
 
-    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .note { padding: 22px; background: var(--soft); border-radius: 4px; }
-    .note p { margin-top: 8px; }
-
-    /* vendor bars */
-    .bars { margin-top: 30px; display: grid; gap: 16px; }
-    .bar-row { display: grid; grid-template-columns: 230px minmax(0, 1fr) 92px; align-items: center; gap: 16px; font-size: 14px; }
-    .bar-row .amt { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-    .bar-track { background: var(--soft); height: 14px; }
-    .bar-fill { height: 100%; background: var(--ink); }
-    .bar-fill.muted { background: var(--muted); }
-    .bar-fill.light { background: #d9d9d9; }
-    .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; }
+    .thanks { margin-top: 36px; font-size: 18px; font-weight: 600; color: var(--pass); }
 
     footer { margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
 
+    @media (max-width: 960px) {
+      .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 760px) {
       .route-bar { min-height: 44px; padding: 13px 12px; }
       .page { padding: 0 18px 110px; }
-      section { padding-top: 64px; }
-      .meta, .results, .notes { grid-template-columns: 1fr; }
+      section { padding-top: 70px; }
+      .meta, .two, .split, .cards3, .stats { grid-template-columns: 1fr; }
       .meta { gap: 16px; }
-      .rows { grid-template-columns: 1fr; gap: 4px; }
-      .rows dd { margin-bottom: 12px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step-detail li { grid-template-columns: 1fr; gap: 4px; }
+      .bar { grid-template-columns: 1fr 64px; gap: 6px 12px; }
+      .bar .who { grid-column: 1 / -1; }
       .dots { gap: 3px; }
-      .bar-row { grid-template-columns: 128px minmax(0, 1fr) 76px; gap: 10px; }
     }
   </style>
 </head>
@@ -143,202 +191,206 @@
     <a href="/">← angel montenegro</a>
     <nav aria-label="Sections">
       <a href="#cycle">the cycle</a>
+      <a href="#systems">systems</a>
       <a href="#analytics">analytics</a>
-      <a href="#results">results</a>
-      <a href="#tests">tests</a>
-      <a href="#controls">controls</a>
-      <a href="#recommendations">recommendations</a>
+      <a href="#assurance">assurance</a>
       <a href="#insight">insight</a>
-      <a href="#open">open questions</a>
+      <a href="#recommendations">recommendations</a>
       <a href="#takeaways">takeaways</a>
     </nav>
   </header>
 
   <main class="page">
     <section id="top">
-      <p class="eyebrow">BUS 3319 · Data Analytics and Accounting Information Systems · Engagements 1–3 · Transaction Cycle Synthesis</p>
-      <h1>Talking Bird (Parrot)<br>Expenditure cycle review</h1>
-      <p class="lede">A Z-Change consulting engagement. Across three engagements we mapped how the expenditure cycle works, analyzed where the purchasing money goes, and tested whether the process, the controls, and the information can be trusted. Two controls held up. One needs follow-up: 57 quantity differences have no explanation on file.</p>
+      <p class="eyebrow">Z-Change Consulting Engagement · Transaction cycle synthesis</p>
+      <h1>The Expenditure Cycle,<br>End to End</h1>
+      <p class="lede">How Z-Change turns a department’s need into goods received, a payable it can prove, and a payment made once, to the right vendor, for goods that were ordered and actually received.</p>
       <dl class="meta">
-        <div><dt>Team</dt><dd>Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</dd></div>
-        <div><dt>Transaction cycle</dt><dd>Expenditure (procure-to-pay)</dd></div>
-        <div><dt>Risks tested</dt><dd>Unauthorized approvals, three-way match exceptions, vendor overpayments</dd></div>
+        <div><dt>Team Talking Bird (Parrot)</dt><dd>Skylar Mcentire · Angel Montenegro · Johnny Gonzalez · Max Brosnan</dd></div>
+        <div><dt>Course</dt><dd>BUS 3319, Data Analytics and Accounting Information Systems · Synthesis of Engagements 1, 2, and 3</dd></div>
+        <div><dt>Slide deck</dt><dd><a href="talking-bird-expenditure-cycle.pdf">Download PDF</a></dd></div>
       </dl>
+      <p class="pillars">Systems · Analytics · Assurance</p>
     </section>
 
     <section id="cycle">
-      <h2>The expenditure cycle</h2>
-      <p style="max-width:640px">Engagement 1 mapped how the cycle works as a system. The expenditure cycle turns a department's need into goods received, a payable the company can prove, and a payment made once, to the right vendor, for goods that were ordered and actually received. It runs in seven steps, and every step leaves a database record, which is what lets each step be verified instead of assumed.</p>
-      <div class="notes" style="margin-top:28px">
-        <div class="note">
-          <h3>Why the proof matters financially</h3>
-          <p>Accounts payable is a liability. If a payable is never recorded, liabilities are understated and income is overstated, so every payable in this cycle has to be traceable back to an approved order and a real receipt. Every step exists to build that proof: the company should pay once, pay the right vendor, and pay only for goods that were ordered and actually received.</p>
-        </div>
-        <div class="note">
-          <h3>The mirror of revenue</h3>
-          <p>The revenue cycle gives goods and receives cash. The expenditure cycle is its mirror image: it receives goods and gives cash, and it feeds the components it buys into production and every posting into the general ledger.</p>
+      <p class="eyebrow">The cycle in one idea</p>
+      <h2>Why the expenditure cycle matters</h2>
+      <div class="two">
+        <ul class="points">
+          <li><b>Purpose.</b> The expenditure cycle, also called procure-to-pay, turns a department’s need into ordered goods, received inventory, a recorded payable, and finally a payment. Every step exists to build proof: the company should pay once, pay the right vendor, and pay only for goods that were ordered and actually received.</li>
+          <li><b>Why the proof matters financially.</b> Accounts payable is a liability. If a payable is never recorded, liabilities are understated and income is overstated, so every payable in this cycle has to be traceable back to an approved order and a real receipt.</li>
+          <li><b>The mirror of revenue.</b> The revenue cycle gives goods and receives cash. The expenditure cycle is its mirror image: it receives goods and gives cash, and it feeds the components it buys into production and every posting into the general ledger.</li>
+        </ul>
+        <div class="aside">
+          <p class="eyebrow">The cycle at a glance</p>
+          <ul class="stat-list">
+            <li><b>291</b> purchase requisitions approved</li>
+            <li><b>310</b> purchase orders issued, covering <b>732</b> order lines</li>
+            <li><b>310</b> goods receipts recorded</li>
+            <li><b>310</b> vendor invoices recorded</li>
+            <li><b>310</b> three-way matches performed</li>
+            <li><b>267</b> payments applied to invoices</li>
+          </ul>
+          <p class="small">Reporting period: August 2023 to August 2026, from the Z-Change database.</p>
         </div>
       </div>
-      <div class="table-scroll" style="margin-top:28px">
-        <table>
-          <thead>
-            <tr><th>Step</th><th>What happens</th><th>Record created</th><th>General ledger effect</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1 · Purchase requisition</td>
-              <td>The requesting department records its need, and an approver approves it within the approver's Delegation of Authority limit. Requests above the limit are escalated, not released.</td>
-              <td>requisitions · 291</td>
-              <td>None. Nothing has been ordered and no obligation exists yet.</td>
-            </tr>
-            <tr>
-              <td>2 · Purchase order</td>
-              <td>Procurement selects an approved vendor and issues the order, naming the vendor, the items, the quantities, and the prices. A purchase order is a commitment, not a transaction.</td>
-              <td>purchase_orders and purchase_order_lines · 310 orders, 732 lines</td>
-              <td>None.</td>
-            </tr>
-            <tr>
-              <td>3 · Goods receipt</td>
-              <td>The warehouse counts and inspects what actually arrived and records the quantity received. Custody of the goods transfers to the company, and the separate receipt date is what later makes cutoff testing possible.</td>
-              <td>receipts · 310</td>
-              <td>None.</td>
-            </tr>
-            <tr>
-              <td>4 · Vendor invoice</td>
-              <td>The vendor bills the company, and accounts payable records the invoice once it can be matched. This is the first step that moves the general ledger.</td>
-              <td>vendor_invoices · 310</td>
-              <td>Debit Inventory, or Expense for services; credit Accounts Payable, account 211000.</td>
-            </tr>
-            <tr>
-              <td>5 · Three-way match</td>
-              <td>Accounts payable compares the quantity ordered, the quantity received, and the quantity billed. Only a matched invoice is cleared for payment. The match table is the only table in the cycle that holds all three quantities side by side.</td>
-              <td>invoice_matches · 310</td>
-              <td>None.</td>
-            </tr>
-            <tr>
-              <td>6 · Payment</td>
-              <td>Treasury pays the approved bill when due. Each payment is applied to one specific matched, open invoice, and that invoice can be cleared only once, which is the structural defense against paying the same bill twice.</td>
-              <td>payment_applications · 267</td>
-              <td>Debit Accounts Payable, account 211000; credit Bank.</td>
-            </tr>
-            <tr>
-              <td>7 · Reconciliation</td>
-              <td>At the close, an independent reconciler ties the accounts payable control account to the vendor subledger, vendor by vendor. In this data the control account of $97,437,207.98 agrees exactly with the sum of the vendor balances, a difference of zero across the 19 vendors who carry a balance.</td>
-              <td>General ledger and vendor subledger</td>
-              <td>None. The reconciliation checks the postings rather than adding new ones.</td>
-            </tr>
-          </tbody>
-        </table>
+    </section>
+
+    <section id="systems">
+      <p class="eyebrow green">Engagement 1 · Systems</p>
+      <h2>How the cycle runs: seven steps</h2>
+      <ol class="steps">
+        <li class="step"><span class="n">Step 1</span><h3>Purchase requisition</h3>The department records its need, approved within the approver’s Delegation of Authority limit.<br><span class="gl">No GL entry</span><p class="rec">requisitions · 291</p></li>
+        <li class="step"><span class="n">Step 2</span><h3>Purchase order</h3>Procurement picks an approved vendor and commits to items, quantities, and prices.<br><span class="gl">No GL entry</span><p class="rec">purchase_orders · 310; lines · 732</p></li>
+        <li class="step"><span class="n">Step 3</span><h3>Goods receipt</h3>The warehouse counts what arrived; custody transfers, and the receipt date enables cutoff testing.<br><span class="gl">No GL entry</span><p class="rec">receipts · 310</p></li>
+        <li class="step posts"><span class="n">Step 4</span><h3>Vendor invoice</h3>Accounts payable records the bill only when it can be matched.<br><span class="gl">Dr Inventory · Cr AP 211000</span><p class="rec">vendor_invoices · 310</p></li>
+        <li class="step"><span class="n">Step 5</span><h3>Three-way match</h3>Ordered, received, and billed quantities are compared; only a matched invoice is cleared.<br><span class="gl">No GL entry</span><p class="rec">invoice_matches · 310</p></li>
+        <li class="step posts"><span class="n">Step 6</span><h3>Payment</h3>Treasury pays when due; each payment clears one matched invoice, only once.<br><span class="gl">Dr AP 211000 · Cr Bank</span><p class="rec">payment_applications · 267</p></li>
+        <li class="step"><span class="n">Step 7</span><h3>Reconciliation</h3>The AP control account ties to the vendor subledger: $97,437,207.98, a difference of zero.<br><span class="gl">No GL entry</span><p class="rec">19 vendors with a balance</p></li>
+      </ol>
+      <p class="note"><b>The accounting connection:</b> only two of the seven steps move the general ledger, the vendor invoice and the payment. Everything before the invoice is a commitment or a custody event.</p>
+
+      <details class="step-detail">
+        <summary>Show each step in full</summary>
+        <ol>
+          <li><b>1 · Purchase requisition</b><span>The requesting department records its need as a purchase requisition, approved within the approver’s Delegation of Authority limit. Requests above the limit are escalated, not released. No general ledger entry: nothing has been ordered and no obligation exists yet. Record created: the requisitions table, 291 requisitions.</span></li>
+          <li><b>2 · Purchase order</b><span>Procurement selects an approved vendor and issues the purchase order, naming the vendor, the items, the quantities, and the prices. A purchase order is a commitment, not a transaction, so there is still no general ledger entry. Records created: the purchase_orders and purchase_order_lines tables, 310 orders and 732 lines.</span></li>
+          <li><b>3 · Goods receipt</b><span>The warehouse counts and inspects what actually arrived and records the receipt with the quantity received. Custody of the goods transfers to the company, and the separate receipt date is what later makes cutoff testing possible. Record created: the receipts table, 310 receipts.</span></li>
+          <li><b>4 · Vendor invoice</b><span>The vendor bills the company, and accounts payable records the invoice only when it can be matched. The first step that moves the general ledger: debit Inventory, or Expense for services, and credit Accounts Payable, account 211000. Record created: the vendor_invoices table, 310 invoices.</span></li>
+          <li><b>5 · Three-way match</b><span>Accounts payable compares the quantity ordered on the purchase order, the quantity received on the goods receipt, and the quantity billed on the vendor invoice. Only a matched invoice is cleared for payment. Record created: the invoice_matches table, 310 matches, the only table in the cycle that holds all three quantities in one place.</span></li>
+          <li><b>6 · Payment</b><span>Treasury pays the approved bill when due: debit Accounts Payable, account 211000, and credit Bank. Each payment is applied to one specific matched, open invoice, and that invoice can be cleared only once, which is the structural defense against paying the same bill twice. Records created: the payment_applications table, 267 applications.</span></li>
+          <li><b>7 · Reconciliation</b><span>At the close, an independent reconciler ties the accounts payable control account to the vendor subledger, vendor by vendor. In this data the control account of $97,437,207.98 agrees exactly with the sum of the vendor balances, a difference of zero across the 19 vendors who carry a balance.</span></li>
+        </ol>
+      </details>
+
+      <div class="block two">
+        <div>
+          <h3>Connecting the process to the data</h3>
+          <p style="margin:6px 0 16px">Every step leaves a database record, and each record is what lets the step be verified instead of assumed:</p>
+          <ul class="points">
+            <li><b>Requisitions</b> verify that spending was requested and approved before anyone ordered anything.</li>
+            <li><b>Purchase orders and order lines</b> verify what was committed, to which vendor, and at what price.</li>
+            <li><b>Receipts</b> verify what physically arrived, and when, which supports existence and cutoff.</li>
+            <li><b>Vendor invoices</b> verify what the company was billed and what was recorded as a payable.</li>
+            <li><b>Invoice matches</b> verify that ordered, received, and billed quantities were compared before payment.</li>
+            <li><b>Payment applications</b> verify that each payment went to one specific invoice, and only once.</li>
+          </ul>
+        </div>
+        <div class="aside">
+          <p class="eyebrow">One clean trace</p>
+          <p>Purchase order P00193, to SonicWave Audio, for 5,000 units of a bone-conduction speaker component, $63,600 in total.</p>
+          <p>Ordered: 5,000 units. Received: 5,000 units. Billed: 5,000 units, $63,600. The three-way match agrees on all three quantities, and the invoice is cleared for payment.</p>
+          <p class="small">One record, followed through four tables, shows the whole chain working end to end.</p>
+        </div>
       </div>
-      <p style="max-width:640px;margin-top:22px">Only two of the seven steps move the general ledger, the vendor invoice and the payment. Everything before the invoice is a commitment or a custody event, which is why the receipt date, not the order date, decides the period a payable belongs to.</p>
-      <h3 style="margin-top:36px">Connecting the process to the data</h3>
-      <dl class="rows" style="margin-top:18px">
-        <dt>Requisitions</dt><dd>Verify that spending was requested and approved before anyone ordered anything.</dd>
-        <dt>Purchase orders and order lines</dt><dd>Verify what was committed, to which vendor, and at what price.</dd>
-        <dt>Receipts</dt><dd>Verify what physically arrived, and when, which supports existence and cutoff.</dd>
-        <dt>Vendor invoices</dt><dd>Verify what the company was billed and what was recorded as a payable.</dd>
-        <dt>Invoice matches</dt><dd>Verify that ordered, received, and billed quantities were compared before payment.</dd>
-        <dt>Payment applications</dt><dd>Verify that each payment went to one specific invoice, and only once.</dd>
-      </dl>
-      <div class="notes" style="margin-top:28px">
-        <div class="note">
-          <h3>One clean trace</h3>
-          <p>Purchase order P00193, to SonicWave Audio, for 5,000 units of a bone-conduction speaker component, $63,600 in total. Ordered 5,000 units, received 5,000, billed 5,000: the three-way match agrees on all three quantities, and the invoice is cleared for payment. One record, followed through four tables, shows the whole chain working end to end.</p>
+
+      <div class="block two">
+        <div>
+          <h3>What the systems work showed</h3>
+          <ul class="points" style="margin-top:14px">
+            <li><b>Segregation of duties at every handoff.</b> The department that needs the goods does not order them. The warehouse that receives them does not record the payable. Accounts payable, which records the payable, does not hold the cash. No one person can order, receive, record, and pay, so a false purchase cannot travel the whole cycle inside one pair of hands.</li>
+            <li><b>The three-way match is the signature control.</b> The invoice_matches table is the only place in the system where the ordered, received, and billed quantities sit side by side, which makes it the only place the match can actually be tested rather than assumed.</li>
+            <li><b>The reconciliation proves agreement, not completeness.</b> The control account tying exactly to the vendor subledger shows the recorded payables add up. It cannot show a payable that was never recorded in the first place.</li>
+          </ul>
         </div>
-        <div class="note">
-          <h3>Segregation of duties</h3>
-          <p>The department that needs the goods does not order them. The warehouse that receives them does not record the payable. Accounts payable, which records the payable, does not hold the cash. No one person can order, receive, record, and pay, so a false purchase cannot travel the whole cycle inside one pair of hands.</p>
-        </div>
-        <div class="note">
-          <h3>A match is a comparison, not a verdict</h3>
-          <p>Purchase order P00198, also to SonicWave Audio: 5,000 units ordered and 5,000 received, but the vendor billed only 4,824.40 units, $61,366.37, and the match was accepted. That is correct if a documented change order authorized the reduced billing, and an error if the quantities were recorded wrong. The data alone cannot tell us which, and that question is exactly what Engagement 3 went back to test.</p>
-        </div>
-        <div class="note">
-          <h3>The reconciliation proves agreement, not completeness</h3>
-          <p>The control account tying exactly to the vendor subledger shows the recorded payables add up. It cannot show a payable that was never recorded in the first place. If an invoice was never entered, the tie still holds while the liability is understated.</p>
+        <div class="aside red">
+          <p class="eyebrow">A match is a comparison, not a verdict</p>
+          <p>Purchase order P00198, also to SonicWave Audio: 5,000 units ordered and 5,000 received, but the vendor billed only 4,824.40 units, $61,366.37, and the match was accepted.</p>
+          <p>That is correct if a documented change order authorized the reduced billing, and an error if the quantities were recorded wrong. The data alone cannot tell us which, and that question is exactly what Engagement 3 went back to test.</p>
         </div>
       </div>
     </section>
 
     <section id="analytics">
-      <h2>Where the purchasing money goes</h2>
-      <p style="max-width:640px">Engagement 2 asked what the data tells management. Our question: for Z-Change's reporting period from August 2023 to August 2026, which vendors had the highest total purchase order values, what percentage of total purchase order value was concentrated among the top three and the top five vendors, and how did purchasing change between fiscal year 2025 and fiscal year 2026?</p>
-      <p style="max-width:640px;margin-top:16px">Total purchase order value was $115,392,543.19, across 310 purchase orders and 21 vendors. The top three vendors account for 54.24 percent of that value, and the top five for 66.61 percent, more than the other sixteen vendors combined. Purchase order value grew 10.79 percent from fiscal year 2025 to fiscal year 2026. Every figure was computed with Structured Query Language from the purchase_orders table and checked a second way: the grouped totals were tied back to the ungrouped total of all 310 purchase orders, and the four fiscal years sum to the same total.</p>
-      <div class="bars" role="img" aria-label="Share of total purchase order value by vendor: ClearView Optics 23.50 percent, Apex Titanium Works 16.58 percent, SiliconEdge Semiconductors 14.16 percent, CircuitForge Manufacturing 6.67 percent, VoltCore Energy 5.70 percent, all other sixteen vendors combined 33.39 percent">
-        <div class="bar-row"><span>ClearView Optics<span class="amt">$27,121,282.32</span></span><span class="bar-track"><span class="bar-fill" style="display:block;width:70.4%"></span></span><span class="val">23.50%</span></div>
-        <div class="bar-row"><span>Apex Titanium Works<span class="amt">$19,127,643.91</span></span><span class="bar-track"><span class="bar-fill" style="display:block;width:49.6%"></span></span><span class="val">16.58%</span></div>
-        <div class="bar-row"><span>SiliconEdge Semiconductors<span class="amt">$16,337,213.62</span></span><span class="bar-track"><span class="bar-fill" style="display:block;width:42.4%"></span></span><span class="val">14.16%</span></div>
-        <div class="bar-row"><span>CircuitForge Manufacturing<span class="amt">$7,697,899.57</span></span><span class="bar-track"><span class="bar-fill muted" style="display:block;width:20.0%"></span></span><span class="val">6.67%</span></div>
-        <div class="bar-row"><span>VoltCore Energy<span class="amt">$6,575,539.46</span></span><span class="bar-track"><span class="bar-fill muted" style="display:block;width:17.1%"></span></span><span class="val">5.70%</span></div>
-        <div class="bar-row"><span>All other 16 vendors combined<span class="amt">$38,532,964.31</span></span><span class="bar-track"><span class="bar-fill light" style="display:block;width:100%"></span></span><span class="val">33.39%</span></div>
+      <p class="eyebrow green">Engagement 2 · Analytics</p>
+      <h2>What the data tells management</h2>
+      <p class="question">For Z-Change’s reporting period from August 2023 to August 2026, which vendors had the highest total purchase order values, what percentage of total purchase order value was concentrated among the top three and the top five vendors, and how did purchasing change between fiscal year 2025 and fiscal year 2026?</p>
+      <div class="stats">
+        <div class="stat"><div class="big">$115.39M</div><p>total purchase order value ($115,392,543.19), across 310 purchase orders and 21 vendors</p></div>
+        <div class="stat"><div class="big">54.24%</div><p>of all purchase order value sits with the top three vendors alone</p></div>
+        <div class="stat"><div class="big">66.61%</div><p>sits with the top five vendors, more than the other sixteen vendors combined</p></div>
+        <div class="stat"><div class="big">+10.79%</div><p>growth in purchase order value from fiscal year 2025 to fiscal year 2026</p></div>
       </div>
-      <div class="notes" style="margin-top:32px">
-        <div class="note">
-          <h3>Why this analysis matters</h3>
-          <p>Spending concentration: two thirds of every purchasing dollar flows to five of 21 vendors, so those five relationships carry most of the company's supply risk. Cost drivers: ranking vendors by value shows where price changes, contract terms, and volume actually move the total. Vendor dependency: a vendor holding 23.50 percent of all purchasing, like ClearView Optics, is a dependency to manage deliberately, not discover during a shortage. Better decisions: knowing purchasing grew 10.79 percent in a year lets management ask whether the growth came from prices or from demand before setting strategy.</p>
+      <p class="small" style="margin-top:14px">Every figure was computed with SQL from the purchase_orders table and checked a second way against the ungrouped total of all 310 purchase orders; the four fiscal years sum to the same total.</p>
+
+      <div class="block">
+        <h3 style="margin-bottom:20px">Vendor spending: the top five vendors</h3>
+        <div class="bars" role="img" aria-label="Share of total purchase order value by vendor">
+          <div class="bar"><div class="who"><b>ClearView Optics</b><span>$27,121,282.32</span></div><div class="track"><div class="fill" style="width:70.4%"></div></div><div class="pct">23.50%</div></div>
+          <div class="bar"><div class="who"><b>Apex Titanium Works</b><span>$19,127,643.91</span></div><div class="track"><div class="fill" style="width:49.7%"></div></div><div class="pct">16.58%</div></div>
+          <div class="bar"><div class="who"><b>SiliconEdge Semiconductors</b><span>$16,337,213.62</span></div><div class="track"><div class="fill" style="width:42.4%"></div></div><div class="pct">14.16%</div></div>
+          <div class="bar top5"><div class="who"><b>CircuitForge Manufacturing</b><span>$7,697,899.57</span></div><div class="track"><div class="fill" style="width:20%"></div></div><div class="pct">6.67%</div></div>
+          <div class="bar top5"><div class="who"><b>VoltCore Energy</b><span>$6,575,539.46</span></div><div class="track"><div class="fill" style="width:17.1%"></div></div><div class="pct">5.70%</div></div>
+          <div class="bar rest"><div class="who"><b>All other sixteen vendors</b><span>$38,532,964.31</span></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">33.39%</div></div>
         </div>
-        <div class="note">
+        <p class="small bars-key">Share of total purchase order value, August 2023 to August 2026. Top three vendors (black): 54.24%. Top five: 66.61%.</p>
+      </div>
+
+      <div class="block split limits">
+        <div>
+          <h3>What the analysis gives management</h3>
+          <ul class="points">
+            <li><b>Spending concentration.</b> Two thirds of every purchasing dollar flows to five of twenty-one vendors, so those five relationships carry most of the company’s supply risk.</li>
+            <li><b>Cost drivers.</b> Ranking vendors by value shows where price changes, contract terms, and volume actually move the total.</li>
+            <li><b>Vendor dependency.</b> A vendor holding 23.50% of all purchasing, like ClearView Optics, is a dependency to manage deliberately, not discover during a shortage.</li>
+            <li><b>Better decisions.</b> Purchasing grew 10.79% in a year. Knowing that, management can ask whether growth came from prices or from demand before setting strategy.</li>
+          </ul>
+        </div>
+        <div class="red">
           <h3>What it does not show</h3>
-          <p>Concentration is not, by itself, a problem. It can reflect deliberate contracts with strong suppliers, so the analysis flags where to look rather than delivering a verdict. Purchase orders are not payments, so this measures what was ordered, not what was ultimately paid. And the 10.79 percent increase does not say whether prices rose, demand rose, or both. Our recommendation: review the relationships with the top vendors to understand the dependency risk, and investigate what drove the fiscal year 2026 increase before changing purchasing strategy.</p>
+          <ul class="points">
+            <li><b>Concentration is not, by itself, a problem.</b> It can reflect deliberate contracts with strong suppliers. The analysis flags where to look; it does not deliver the verdict.</li>
+            <li><b>Purchase orders are not payments.</b> This measures what was ordered, not what was ultimately paid, so it cannot speak to cash out the door.</li>
+            <li><b>Growth has no cause attached.</b> The 10.79% increase does not say whether prices rose, demand rose, or both.</li>
+            <li><b>Our recommendation.</b> Review the relationships with the top vendors to understand the dependency risk, and investigate what drove the fiscal year 2026 increase before changing purchasing strategy.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="results">
-      <h2>Results at a glance</h2>
-      <div class="results">
-        <div class="result">
-          <div class="id">R1 · Unauthorized purchase approval</div>
-          <div class="big">0 <small>of 291</small></div>
-          <p class="what">requisitions had an exception</p>
-          <span class="tag pass">No exceptions</span>
+    <section id="assurance">
+      <p class="eyebrow green">Engagement 3 · Assurance</p>
+      <h2>Risks and controls</h2>
+      <p class="intro">Engagement 3 asked whether the process, the controls, and the resulting information can be trusted. We tested three risks against the controls meant to address them, using the full population of records rather than a sample. All three are Control Activities in the COSO framework.</p>
+      <div class="cards3">
+        <div class="card">
+          <div class="id">Risk 1</div>
+          <h3>Unauthorized purchase approval</h3>
+          <dl>
+            <dt>Risk</dt><dd>Spending could be approved without proper authority, by the same person who requested it, or above an approver’s limit.</dd>
+            <dt class="ctrl">Control · Preventive</dt><dd>A different approver, with sufficient authority, must approve every requisition.</dd>
+          </dl>
         </div>
-        <div class="result flag">
-          <div class="id">R2 · Three-way match exceptions</div>
-          <div class="big">57 <small>of 310</small></div>
-          <p class="what">records had a quantity difference with no note</p>
-          <span class="tag flag">Possible exceptions</span>
+        <div class="card">
+          <div class="id">Risk 2</div>
+          <h3>Unresolved differences between order, receipt, and invoice</h3>
+          <dl>
+            <dt>Risk</dt><dd>If the three documents disagree and nobody resolves the difference, the company can pay the wrong amount.</dd>
+            <dt class="ctrl">Control · Detective</dt><dd>The three-way match compares the documents, and differences outside the approved tolerance require authorized, documented resolution. Adding a payment hold would make it preventive.</dd>
+          </dl>
         </div>
-        <div class="result">
-          <div class="id">R3 · Vendor overpayments</div>
-          <div class="big">0 <small>of 310</small></div>
-          <p class="what">invoices were overpaid by more than $0.01</p>
-          <span class="tag pass">No exceptions</span>
+        <div class="card">
+          <div class="id">Risk 3</div>
+          <h3>Payments exceeding the amount owed</h3>
+          <dl>
+            <dt>Risk</dt><dd>Payments applied to an invoice could add up to more than the invoice itself.</dd>
+            <dt class="ctrl">Control · Preventive or detective</dt><dd>Total payments applied are compared against the invoice amount, and any excess is blocked or investigated. Preventive if the system blocks it, detective if it is reviewed afterwards.</dd>
+          </dl>
         </div>
       </div>
 
-      <div class="dots-wrap">
-        <div class="dots" id="dots" role="img" aria-label="310 records, 57 highlighted as quantity differences without a note"></div>
-        <div class="dots-key">
-          <span><i style="background:var(--flag)"></i>57 quantity differences with no note (18%)</span>
-          <span><i style="background:#d9d9d9"></i>253 other records</span>
-          <span>The grid shows the count only, not which records or their order.</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="tests">
-      <h2>The three tests</h2>
-
-      <article class="test" id="r1">
-        <div class="test-head">
-          <h3>R1 · Unauthorized purchase approval</h3>
-          <span class="count">0 exceptions in 291 requisitions</span>
-        </div>
-        <dl class="rows">
-          <dt>Rule</dt><dd>Every purchase requisition must be approved by an employee other than the requester, and the approver must have enough spending authority.</dd>
-          <dt>Population</dt><dd>The <code>requisitions</code> table, 291 records.</dd>
-          <dt>Result</dt><dd>No exceptions found among the 291 requisitions tested.</dd>
-          <dt>Evidence</dt><dd>The query compares requester and approver IDs, checks that the approver exists in the employee table, and compares each requisition’s amount to the approver’s limit. No violations were found.</dd>
-          <dt>What it does and doesn’t establish</dt><dd>With no violations found, the result supports compliance, but it doesn’t prove every purchase control operated correctly.</dd>
-          <dt>Evidence that would confirm it</dt><dd>Requisition documentation, approval logs, or delegation-of-authority policies showing approvals were properly authorized.</dd>
-        </dl>
-        <details>
-          <summary>Show query</summary>
-<pre><code>SELECT COUNT(*) AS total_requisitions
-FROM requisitions;
-
-SELECT r.id AS requisition_id,
+      <div class="block">
+        <h3 style="margin-bottom:18px">Assessment of the controls: what the tests found</h3>
+        <div class="cards3">
+          <div class="card result">
+            <div class="id">Test 1 · Purchase approval</div>
+            <div class="pop">291 requisitions</div>
+            <div class="big">0</div>
+            <div class="label">exceptions</div>
+            <p class="body">No requisition was approved by its own requester, no approver was missing, and no approval exceeded the approver’s limit. This supports compliance, while not proving every purchase control worked.</p>
+            <details class="q"><summary>Show query</summary>
+<pre><code>SELECT r.id AS requisition_id,
        r.amount AS requested_amount,
        r.requester_employee_id,
        r.approver_employee_id,
@@ -356,24 +408,15 @@ WHERE r.requester_employee_id = r.approver_employee_id
    OR e.id IS NULL
    OR r.amount &gt; e.approval_limit
 ORDER BY r.id;</code></pre>
-        </details>
-      </article>
-
-      <article class="test" id="r2">
-        <div class="test-head">
-          <h3>R2 · Three-way match exceptions</h3>
-          <span class="count">57 possible exceptions in 310 records</span>
-        </div>
-        <dl class="rows">
-          <dt>Rule</dt><dd>Purchase orders, receipts, and vendor invoices should be compared and matched before payment. Any difference outside a set tolerance should have documented authorization.</dd>
-          <dt>Population</dt><dd>The <code>invoice_matches</code> table, 310 records.</dd>
-          <dt>Result</dt><dd>57 of the 310 records had quantity differences above 0.001, and none of the 57 had an exception note. No records were marked as unmatched.</dd>
-          <dt>Evidence</dt><dd>The query compared quantities ordered, received, and invoiced, and checked the <code>matched</code> and <code>exception_note</code> fields.</dd>
-          <dt>What it does and doesn’t establish</dt><dd>It establishes 57 possible exceptions. It doesn’t establish whether the differences exceed the tolerance or were authorized some other way.</dd>
-          <dt>Evidence that would confirm it</dt><dd>Purchase orders, receiving reports, invoices, change requests, the tolerance policy, and approvals.</dd>
-        </dl>
-        <details>
-          <summary>Show query</summary>
+            </details>
+          </div>
+          <div class="card result flag">
+            <div class="id">Test 2 · Three-way match</div>
+            <div class="pop">310 invoice matches</div>
+            <div class="big">57</div>
+            <div class="label">possible exceptions</div>
+            <p class="body">57 of the 310 records, 18%, show a quantity difference above 0.001 between the order, the receipt, and the invoice, and none of the 57 carries an explanation note. No record was left unmatched. The differences may be authorized elsewhere; on the evidence in the system, they are unexplained.</p>
+            <details class="q"><summary>Show query</summary>
 <pre><code>SELECT COUNT(*) AS total_matches,
        SUM(CASE WHEN matched = 0 THEN 1 ELSE 0 END) AS unmatched_records,
        SUM(CASE
@@ -388,24 +431,15 @@ ORDER BY r.id;</code></pre>
              THEN 1 ELSE 0
            END) AS discrepancies_without_notes
 FROM invoice_matches;</code></pre>
-        </details>
-      </article>
-
-      <article class="test" id="r3">
-        <div class="test-head">
-          <h3>R3 · Vendor overpayments</h3>
-          <span class="count">0 overpayments in 310 invoices</span>
-        </div>
-        <dl class="rows">
-          <dt>Rule</dt><dd>Total payments applied to a vendor invoice shouldn’t exceed the billed amount.</dd>
-          <dt>Population</dt><dd>310 records from the <code>vendor_invoices</code> table, compared against the matching <code>payment_applications</code> records.</dd>
-          <dt>Result</dt><dd>No overpayments found across all 310 invoices.</dd>
-          <dt>Evidence</dt><dd>The query summed all payments applied to each invoice and compared the total with the recorded invoice amount. No significant differences were found.</dd>
-          <dt>What it does and doesn’t establish</dt><dd>It supports the conclusion that invoice-payment limits were effective, but it doesn’t show whether payments were legitimate or whether duplicate transactions happened.</dd>
-          <dt>Evidence that would confirm it</dt><dd>Invoices, payment records, bank statements, and accounts payable reconciliations.</dd>
-        </dl>
-        <details>
-          <summary>Show query</summary>
+            </details>
+          </div>
+          <div class="card result">
+            <div class="id">Test 3 · Vendor overpayments</div>
+            <div class="pop">310 vendor invoices</div>
+            <div class="big">0</div>
+            <div class="label">overpayments</div>
+            <p class="body">Payments applied to each invoice were totaled and compared with the amount billed. No invoice was paid more than one cent above its total. The control held, although the test cannot show whether the payments themselves were for legitimate purchases.</p>
+            <details class="q"><summary>Show query</summary>
 <pre><code>SELECT COUNT(*) AS invoices_tested,
        SUM(CASE
              WHEN (SELECT COALESCE(SUM(pa.applied_amount), 0)
@@ -414,153 +448,85 @@ FROM invoice_matches;</code></pre>
              THEN 1 ELSE 0
            END) AS overpaid_invoices
 FROM vendor_invoices vi;</code></pre>
-        </details>
-      </article>
-    </section>
+            </details>
+          </div>
+        </div>
 
-    <section id="controls">
-      <h2>Risk and control map</h2>
-      <div class="table-scroll">
-        <table class="map-table">
-          <thead>
-            <tr><th>Risk</th><th>What could go wrong</th><th>Control meant to address it</th><th>Type</th><th>COSO component</th><th>Design assessment</th><th>Source</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>R1</td>
-              <td>Unauthorized purchase approval could lead to spending without proper authority.</td>
-              <td>Require a different approver with enough authority for the requisition.</td>
-              <td>Preventive, if enforced before approval</td>
-              <td>Control Activities</td>
-              <td>Addresses self-approval and authority limits if enforced. No exceptions among 291 requisitions. Verify the approval policy, logs, and any missing amounts or limits.</td>
-              <td>Test 1; Recommendation R1</td>
-            </tr>
-            <tr>
-              <td>R2</td>
-              <td>Unresolved differences between orders, receipts, and invoices could lead to incorrect payments.</td>
-              <td>Compare the three documents and require authorized, documented resolution of differences outside the approved tolerance.</td>
-              <td>Detective; a payment hold would make it preventive</td>
-              <td>Control Activities</td>
-              <td>Works if the tolerance and review process are clear. 57 of 310 records had differences above 0.001 and no note. Confirm the policy tolerance, supporting approvals, and any missing quantities.</td>
-              <td>Test 2; Recommendation R2</td>
-            </tr>
-            <tr>
-              <td>R3</td>
-              <td>Payments applied to an invoice could exceed the amount owed.</td>
-              <td>Compare total applied payments to the invoice amount and block or investigate excess payments.</td>
-              <td>Preventive if blocked; detective if reviewed afterward</td>
-              <td>Control Activities</td>
-              <td>Addresses overpayments when the data are complete. No invoice exceeded its total by more than $0.01. Confirm missing amounts and whether a payment block actually exists.</td>
-              <td>Test 3; Recommendation R3</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="eyebrow" style="margin-top:14px">Trust Services criteria were not determined for these risks.</p>
-    </section>
-
-    <section id="recommendations">
-      <h2>Recommendations</h2>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>Risk</th><th>Finding</th><th>Recommended control</th><th>Type</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>R1</td>
-              <td>No unauthorized approvals were found.</td>
-              <td>Keep the approval limits and the separation between requester and approver.</td>
-              <td>Preventive</td>
-            </tr>
-            <tr>
-              <td>R2</td>
-              <td>57 of 310 records showed a quantity difference without an accompanying note.</td>
-              <td>Require a documented explanation for every quantity difference between the purchase order, the goods receipt, and the vendor invoice, recorded on the match itself rather than somewhere else, and review flagged differences monthly.</td>
-              <td>Detective</td>
-            </tr>
-            <tr>
-              <td>R2</td>
-              <td>An invoice with an unresolved quantity difference can still be paid.</td>
-              <td>Add a payment hold: an invoice with an unresolved quantity difference cannot be paid until the difference is explained and authorized.</td>
-              <td>Preventive</td>
-            </tr>
-            <tr>
-              <td>R2</td>
-              <td>The 57 differences are still unexplained.</td>
-              <td>Work through the 57 open differences: confirm the approved tolerance, find the supporting approvals where they exist, and correct the records where the quantities were simply recorded wrong.</td>
-              <td>Corrective</td>
-            </tr>
-            <tr>
-              <td>R1</td>
-              <td>Who records invoices, who approves payments, and who holds custody of cash is still unconfirmed.</td>
-              <td>Confirm who records vendor invoices, who approves payments, and who holds custody of cash, so the remaining segregation of duties questions can be closed.</td>
-              <td>Corrective</td>
-            </tr>
-            <tr>
-              <td>R3</td>
-              <td>No overpayments were found.</td>
-              <td>Keep the limit preventing payments applied to an invoice from exceeding the amount billed, and confirm the system blocks an excess rather than only reporting it.</td>
-              <td>Preventive</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="dots-wrap">
+          <div class="dots" id="dots" role="img" aria-label="310 invoice matches, 57 highlighted as quantity differences without a note"></div>
+          <div class="dots-key">
+            <span><i style="background:var(--flag)"></i>57 quantity differences with no note (18%)</span>
+            <span><i style="background:#d9d9d9"></i>253 other matches</span>
+            <span>The grid shows the count only, not which records or their order.</span>
+          </div>
+        </div>
+        <p class="note" style="border-color:var(--ink)">Across the areas the tests touch: payment processing and approval held, purchasing authorization held, and vendor and invoice management holds one open documentation gap.</p>
       </div>
     </section>
 
     <section id="insight">
+      <p class="eyebrow green">Synthesis</p>
       <h2>The cross-cutting insight</h2>
-      <p class="lede" style="color:var(--ink);margin-top:0">Where the system enforces the rule, the rule holds. Where the rule depends on a person writing something down, it does not.</p>
-      <div class="notes" style="margin-top:28px">
-        <div class="note">
-          <h3>Enforced by design</h3>
-          <p>Approval separation is built into the data itself: the requester and the approver are different fields, checked across all 291 requisitions, with zero exceptions. A payment can be applied to a matched invoice only once, and across 310 invoices not one was overpaid.</p>
-        </div>
-        <div class="note">
-          <h3>Dependent on documentation</h3>
-          <p>The three-way match compares quantities, but nothing in the system requires anyone to explain a difference. The result is 57 differences with no note: the comparison happened, the reasoning was never recorded.</p>
-        </div>
-        <div class="note">
-          <h3>Why it matters more, not less, after Engagement 2</h3>
-          <p>Two thirds of purchasing runs through five vendors. The larger the vendor, the larger the orders moving through the match, so the documentation gap sits exactly where the money is concentrated.</p>
-        </div>
-      </div>
+      <p class="insight">Where the system enforces the rule, the rule holds. Where the rule depends on a person writing something down, it does not.</p>
+      <ul class="points" style="max-width:860px">
+        <li><b>Enforced by design.</b> Approval separation is built into the data: the requester and the approver are different fields, checked across all 291 requisitions, with zero exceptions. A payment can be applied to a matched invoice only once, and across 310 invoices not one was overpaid.</li>
+        <li><b>Dependent on documentation.</b> The three-way match compares quantities, but nothing in the system requires anyone to explain a difference. The result is 57 differences with no note: the comparison happened, the reasoning was never recorded.</li>
+        <li><b>Why it matters more, not less, after Engagement 2.</b> Two thirds of purchasing runs through five vendors. The larger the vendor, the larger the orders moving through the match, so the documentation gap sits exactly where the money is concentrated.</li>
+      </ul>
     </section>
 
-    <section id="open">
-      <h2>Open questions</h2>
-      <div class="notes">
-        <div class="note">
-          <h3>Segregation of duties</h3>
-          <p>The requester and approver should be different employees, and the analysis found no self-approvals. The team still needs to confirm who records invoices, who approves payments, and who has custody of cash. Without that information, other conflicts can’t be assessed.</p>
+    <section id="recommendations">
+      <p class="eyebrow green">Recommendations</p>
+      <h2>What we recommend Z-Change does</h2>
+      <div class="cards3 recs">
+        <div class="card prev">
+          <h3>Preventive controls</h3>
+          <p class="sub">Stop the problem before it happens</p>
+          <ul class="points">
+            <li>Keep the approval limits, and keep the person who requests a purchase separate from the person who approves it. Both tested clean across the full population.</li>
+            <li>Keep the limit preventing payments applied to an invoice from exceeding the amount billed, and confirm the system blocks an excess rather than only reporting it.</li>
+            <li>Add a payment hold: an invoice with an unresolved quantity difference cannot be paid until the difference is explained.</li>
+          </ul>
         </div>
-        <div class="note">
-          <h3>Policy exceptions or loopholes</h3>
-          <p>The available documents don’t identify an approved exception or loophole. The 57 quantity differences had no note, but approvals may be recorded elsewhere. The team should confirm the actual tolerance and review the supporting approvals before concluding that a policy was violated.</p>
+        <div class="card det">
+          <h3>Detective controls</h3>
+          <p class="sub">Find the problem when it happens</p>
+          <ul class="points">
+            <li>Require a documented explanation for every quantity difference between the purchase order, the goods receipt, and the vendor invoice, recorded on the match itself rather than somewhere else.</li>
+            <li>Review every flagged difference monthly, so exceptions are examined while the people involved still remember the transaction.</li>
+          </ul>
+        </div>
+        <div class="card corr">
+          <h3>Corrective controls</h3>
+          <p class="sub">Put the open items right</p>
+          <ul class="points">
+            <li>Work through the 57 open differences: confirm the approved tolerance, find the supporting approvals where they exist, and correct the records where the quantities were simply recorded wrong.</li>
+            <li>Confirm who records vendor invoices, who approves payments, and who holds custody of cash, so the remaining segregation of duties questions can be closed.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section id="takeaways">
+      <p class="eyebrow green">Closing</p>
       <h2>Key takeaways</h2>
-      <dl class="rows">
-        <dt>Prove the payable before paying it</dt><dd>Seven steps, two general ledger entries, and one signature control, the three-way match, where the proof either holds or does not.</dd>
-        <dt>Test the proof, do not just describe it</dt><dd>Because every step leaves a record, we tested all 291 requisitions, all 310 matches, and all 310 invoices instead of sampling and hoping.</dd>
-        <dt>Two of the three controls held completely</dt><dd>No self-approved requisitions, no approvals over a limit, and no overpaid invoices, across the entire population.</dd>
-        <dt>The weakness is documentation, not design</dt><dd>57 quantity differences were compared by the system and explained by no one. The control framework is sound; the habit of recording the reasoning is what is missing.</dd>
-        <dt>Concentration raises the stakes</dt><dd>With 66.61 percent of purchasing in five vendors, disciplined matching and documented exceptions matter most exactly where the largest amounts move.</dd>
-      </dl>
+      <ul class="points" style="max-width:860px; font-size:17px">
+        <li><b>The cycle exists to prove a payable before paying it.</b> Seven steps, two general ledger entries, and one signature control, the three-way match, where the proof either holds or does not.</li>
+        <li><b>The data lets you test the proof, not just describe it.</b> Because every step leaves a record, we could test all 291 requisitions, all 310 matches, and all 310 invoices instead of sampling and hoping.</li>
+        <li><b>Two of the three controls held completely.</b> No self-approved requisitions, no approvals over a limit, and no overpaid invoices, across the entire population.</li>
+        <li><b>The one weakness is documentation, not design.</b> 57 quantity differences were compared by the system and explained by no one. The control framework is sound; the habit of recording the reasoning is what is missing.</li>
+        <li><b>Concentration raises the stakes.</b> With 66.61% of purchasing in five vendors, disciplined matching and documented exceptions matter most exactly where the largest amounts move.</li>
+      </ul>
+      <p class="thanks">Thank you. We are glad to take questions.</p>
     </section>
 
-    <footer>Talking Bird (Parrot) · BUS 3319 · Engagements 1–3 · Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan</footer>
+    <footer>Talking Bird (Parrot) · BUS 3319 · The Expenditure Cycle · Skylar Mcentire, Angel Montenegro, Johnny Gonzalez, Max Brosnan · <a href="talking-bird-expenditure-cycle.pdf">Slide deck (PDF)</a></footer>
   </main>
 
   <script>
     (function () {
       var grid = document.getElementById('dots');
-      var total = 310, flagged = 57, html = '';
-      // spread the 57 highlighted dots evenly through the grid
-      var marks = {};
+      var total = 310, flagged = 57, html = '', marks = {};
       for (var k = 0; k < flagged; k++) marks[Math.floor((k + 0.5) * total / flagged)] = true;
       for (var i = 0; i < total; i++) html += '<span' + (marks[i] ? ' class="x"' : '') + '></span>';
       grid.innerHTML = html;
