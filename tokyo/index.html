@@ -71,7 +71,7 @@
       <ul class="tp-legend">
         <li>
           <span class="tp-swatch" style="background:#d2362c" role="img" aria-label="Red"></span>
-          <span><strong>Converse</strong> — please buy: CANVAS ALL STAR J HI, black, US men's size 10 (ask the store for the equivalent of a US men's size 10; if they don't have it, ask for US men's size 9.5), ¥16,500. Check the heel stamp says MADE IN JAPAN.</span>
+          <span><strong>Converse</strong> — please buy: CANVAS ALL STAR J HI, black, size 27.5cm (if they don't have it, 28.0cm), ¥16,500. Check the heel stamp says MADE IN JAPAN.</span>
         </li>
         <li>
           <span class="tp-swatch" style="background:#191919" role="img" aria-label="Black"></span>
@@ -86,6 +86,17 @@
           <span><strong>T.T (Taiga Takahashi)</strong> — just visit: same, just check it out and call me when you're there, I want to see it.</span>
         </li>
       </ul>
+
+      <div class="tp-photos">
+        <figure>
+          <img src="images/converse-addict-hi.jpg" width="800" height="800" loading="lazy" alt="A black canvas high-top sneaker in side profile on a white background, the Converse Addict Chuck Taylor Hi. It has off-white laces, white stitching and a small white toe cap, and this side of the shoe is plain, with no round ankle patch. What sets the Addict apart is the sole: a much thicker off-white rubber sole with a thin black stripe, built on a Vibram outsole, noticeably chunkier than a regular Chuck Taylor sole.">
+          <figcaption><strong>Converse Addict Chuck Taylor Hi</strong> — the one with the much thicker Vibram sole and no ankle patch on the outside.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/converse-all-star-j-hi.jpg" width="1600" height="2000" loading="lazy" alt="A black canvas high-top sneaker in side profile on a white background, the Converse Canvas All Star J Hi, made in Japan. It has white laces, a white rubber toe cap, and the classic round white ankle patch with a blue star and red Converse All Star lettering. Unlike the Addict, its sole is the slim classic one: off-white rubber with a thin black pinstripe, not thick or chunky.">
+          <figcaption><strong>Converse Canvas All Star J Hi</strong> — made in Japan, with the classic round ankle patch and the slimmer classic sole.</figcaption>
+        </figure>
+      </div>
 
       <div class="tp-locate">
         <button type="button" class="tp-locate-btn">Show my location</button>
@@ -113,6 +124,11 @@
         width: 100%; height: 60vh; min-height: 340px; background: #eee;
       }
       .tp-root .leaflet-container { font: inherit; }
+      .tp-photos { display: grid; gap: 20px; max-width: 680px; margin: 0 0 28px; }
+      .tp-photos figure { margin: 0; }
+      .tp-photos img { display: block; width: 100%; height: auto; }
+      .tp-photos figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #616161; }
+      .tp-photos figcaption strong { color: #000; font-weight: 600; }
       .tp-footer { max-width: 680px; margin: 14px 0 0; font-size: 12px; line-height: 1.45; color: #616161; }
 
       /* Pins: 22px circles, 3px white border, drop shadow */
@@ -187,12 +203,12 @@
       var STORES = [
         // CONVERSE
         { cat: "converse", name: "Converse Store Harajuku",
-          note: "All Star J Hi, black, US men's size 10 (ask for the US men's 10 equivalent; if they don't have it, US men's 9.5) — flagship, best stock bet",
+          note: "All Star J Hi, black, size 27.5cm (if they don't have it, 28.0cm) — flagship, best stock bet",
           addr: "1-14-4 Jingumae, Shibuya-ku, Tokyo · 11 AM–8 PM",
           lat: 35.6693, lng: 139.7052,
           dest: "Converse Store Harajuku, 1-14-4 Jingumae, Shibuya City, Tokyo" },
         { cat: "converse", name: "White atelier by CONVERSE",
-          note: "All Star J Hi, black, US men's size 10 (ask for the US men's 10 equivalent; if they don't have it, US men's 9.5) — backup, on Cat Street",
+          note: "All Star J Hi, black, size 27.5cm (if they don't have it, 28.0cm) — backup, on Cat Street",
           addr: "6-16-5 Jingumae, Shibuya-ku, Tokyo",
           lat: 35.6639, lng: 139.7046,
           dest: "White atelier BY CONVERSE, 6-16-5 Jingumae, Shibuya City, Tokyo" },
