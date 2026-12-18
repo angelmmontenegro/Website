@@ -55,7 +55,7 @@
 </head>
 <body>
   <nav class="route-bar" aria-label="Site">
-    <a href="/">← angel montenegro</a>
+    <a href="/"><span aria-hidden="true">← </span>angel montenegro</a>
   </nav>
   <main class="page">
     <!-- ============================================================
@@ -66,58 +66,144 @@
          All CSS classes are prefixed "tp-" so nothing leaks into the site.
          ============================================================ -->
     <div class="tp-root" id="tokyo-pickups">
-      <h2 class="tp-title">Tokyo Pickups</h2>
+      <h1 class="tp-title">Tokyo Pickups</h1>
+      <p class="tp-intro">One thing to buy in Tokyo: a pair of Converse sneakers. This page has what to buy, how to tell it apart from a similar model, what to say to the store staff in Japanese, and the two stores in Harajuku that sell it, with walking directions. A map is at the very end. Everything on the map is also written out in the store list.</p>
 
-      <ul class="tp-legend">
-        <li>
-          <span class="tp-swatch" style="background:#d2362c" role="img" aria-label="Red"></span>
-          <span><strong>Converse</strong> — please buy: CANVAS ALL STAR J HI, black, size 27.5cm (if they don't have it, 28.0cm), ¥16,500. Check the heel stamp says MADE IN JAPAN.</span>
-        </li>
-      </ul>
+      <nav class="tp-toc" aria-label="On this page">
+        <ul>
+          <li><a href="#tp-buy">What to buy</a></li>
+          <li><a href="#tp-staff">What to say to the staff</a></li>
+          <li><a href="#tp-stores">The two stores</a></li>
+          <li><a href="#tp-map-section">Map</a></li>
+        </ul>
+      </nav>
 
-      <div class="tp-photos">
-        <figure>
-          <img src="images/converse-addict-hi.jpg" width="800" height="800" loading="lazy" alt="A black canvas high-top sneaker in side profile on a white background, the Converse Addict Chuck Taylor Hi. It has off-white laces, white stitching and a small white toe cap, and this side of the shoe is plain, with no round ankle patch. What sets the Addict apart is the sole: a much thicker off-white rubber sole with a thin black stripe, built on a Vibram outsole, noticeably chunkier than a regular Chuck Taylor sole.">
-          <figcaption><strong>Converse Addict Chuck Taylor Hi</strong> — the one with the much thicker Vibram sole and no ankle patch on the outside.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/converse-all-star-j-hi.jpg" width="1600" height="2000" loading="lazy" alt="A black canvas high-top sneaker in side profile on a white background, the Converse Canvas All Star J Hi, made in Japan. It has white laces, a white rubber toe cap, and the classic round white ankle patch with a blue star and red Converse All Star lettering. Unlike the Addict, its sole is the slim classic one: off-white rubber with a thin black pinstripe, not thick or chunky.">
-          <figcaption><strong>Converse Canvas All Star J Hi</strong> — made in Japan, with the classic round ankle patch and the slimmer classic sole.</figcaption>
-        </figure>
-      </div>
+      <section class="tp-section" id="tp-buy" aria-labelledby="tp-buy-h">
+        <h2 id="tp-buy-h">What to buy</h2>
+        <ul class="tp-facts">
+          <li><strong>Shoe:</strong> Converse Canvas All Star J Hi. That's the high-top, made in Japan.</li>
+          <li><strong>Color:</strong> black.</li>
+          <li><strong>Size:</strong> 27.5 centimeters. If they don't have it, 28.0 centimeters.</li>
+          <li><strong>Price:</strong> about 16,500 yen.</li>
+          <li><strong>Check:</strong> the heel should be stamped MADE IN JAPAN. It's printed, not raised, so ask the staff to check it for you.</li>
+          <li><strong>How to tell it apart by touch:</strong> the All Star J has a slim rubber sole, like a regular Chuck Taylor. A similar model, the Converse Addict, has a much thicker, chunkier sole. If the sole feels thick, it's the wrong one.</li>
+        </ul>
 
-      <div class="tp-locate">
-        <button type="button" class="tp-locate-btn">Show my location</button>
-        <p class="tp-locate-status" aria-live="polite"></p>
-      </div>
+        <div class="tp-photos">
+          <figure>
+            <img src="images/converse-all-star-j-hi.jpg" width="1600" height="2000" loading="lazy" alt="A black canvas high-top sneaker in side profile on a white background, the Converse Canvas All Star J Hi, made in Japan. It has white laces, a white rubber toe cap, and the classic round white ankle patch with a blue star and red Converse All Star lettering. Unlike the Addict, its sole is the slim classic one: off-white rubber with a thin black pinstripe, not thick or chunky.">
+            <figcaption><strong>The one to buy: Converse Canvas All Star J Hi.</strong> Made in Japan, with the classic round ankle patch and the slim classic sole.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/converse-addict-hi.jpg" width="800" height="800" loading="lazy" alt="A black canvas high-top sneaker in side profile on a white background, the Converse Addict Chuck Taylor Hi. It has off-white laces, white stitching and a small white toe cap, and this side of the shoe is plain, with no round ankle patch. What sets the Addict apart is the sole: a much thicker off-white rubber sole with a thin black stripe, built on a Vibram outsole, noticeably chunkier than a regular Chuck Taylor sole.">
+            <figcaption><strong>For comparison, not the one on the list: Converse Addict Chuck Taylor Hi.</strong> It has a much thicker Vibram sole and no ankle patch on the outside.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-      <div class="tp-map" role="region" aria-label="Map of Tokyo stores"></div>
+      <section class="tp-section" id="tp-staff" aria-labelledby="tp-staff-h">
+        <h2 id="tp-staff-h">What to say to the staff</h2>
+        <p>Show this card to someone at the store, or let your phone read it aloud. Each line is in Japanese, then in English.</p>
+        <div class="tp-card">
+          <p><span lang="ja">すみません。コンバースの「キャンバス オールスター J HI」の黒を探しています。サイズは27.5センチです。</span><span class="tp-en">Excuse me, I'm looking for the Converse Canvas All Star J Hi in black, size 27.5 centimeters.</span></p>
+          <p><span lang="ja">27.5センチがなければ、28センチをお願いします。</span><span class="tp-en">If you don't have 27.5, size 28, please.</span></p>
+          <p><span lang="ja">日本製のモデルかどうか、かかとの表示を確認していただけますか？</span><span class="tp-en">Could you check the heel to make sure it's the made-in-Japan model?</span></p>
+          <p><span lang="ja">目が不自由なので、手伝っていただけると助かります。</span><span class="tp-en">I'm visually impaired, so I'd really appreciate your help.</span></p>
+          <p><span lang="ja">免税でお願いします。</span><span class="tp-en">Tax-free, please. Bring your passport for this.</span></p>
+        </div>
+      </section>
 
-      <p class="tp-footer">Converse: the Harajuku flagship is the best bet for the All Star J.</p>
+      <section class="tp-section" id="tp-stores" aria-labelledby="tp-stores-h">
+        <h2 id="tp-stores-h">The two stores</h2>
+        <p>Both stores are in Harajuku, about 600 meters apart. Try the first one first. If they don't have the shoe in your size, go to the second one.</p>
+
+        <div class="tp-locate">
+          <button type="button" class="tp-locate-btn">Find the closest store to me</button>
+          <p class="tp-locate-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <article class="tp-store" aria-labelledby="tp-s0">
+          <h3 id="tp-s0">1. Converse Store Harajuku (best bet)</h3>
+          <p>Converse's flagship store in Japan. It carries the made-in-Japan line, so it's the most likely to have the shoe.</p>
+          <ul class="tp-facts">
+            <li><strong>Address:</strong> 1-14-4 Jingumae, Shibuya-ku, Tokyo, ground floor. In Japanese: <span lang="ja">東京都渋谷区神宮前1-14-4 1F</span></li>
+            <li><strong>Getting there:</strong> about a 2-minute walk from JR Harajuku Station on the Yamanote Line.</li>
+            <li><strong>Hours:</strong> 11 AM to 8 PM. Closed some days without a fixed schedule, so call ahead.</li>
+            <li><strong>Phone:</strong> <a href="tel:+81357863635">03-5786-3635</a>. Calling ahead to ask if they have your size can save a trip.</li>
+            <li><strong>Tax-free:</strong> yes, with your passport.</li>
+            <li class="tp-dist" hidden></li>
+          </ul>
+          <p class="tp-dirs">
+            <a href="https://maps.apple.com/?daddr=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D1-14-4&amp;dirflg=w" target="_blank" rel="noopener noreferrer">Walking directions in Apple Maps<span class="tp-sr"> to Converse Store Harajuku</span></a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=CONVERSE%20STORE%20HARAJUKU%2C%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D1-14-4" target="_blank" rel="noopener noreferrer">Walking directions in Google Maps<span class="tp-sr"> to Converse Store Harajuku</span></a>
+          </p>
+        </article>
+
+        <article class="tp-store" aria-labelledby="tp-s1">
+          <h3 id="tp-s1">2. White atelier BY CONVERSE (backup)</h3>
+          <p>A smaller Converse store on Cat Street, a quiet pedestrian street in Harajuku. Shoes are on the ground floor, and the basement is a customizing workshop.</p>
+          <ul class="tp-facts">
+            <li><strong>Address:</strong> 6-16-5 Jingumae, Shibuya-ku, Tokyo, in the HOLON-III building, ground floor and basement. In Japanese: <span lang="ja">東京都渋谷区神宮前6-16-5 HOLON-Ⅲ B1・1F</span></li>
+            <li><strong>Getting there:</strong> about a 4-minute walk from Meiji-jingumae Station on the Fukutoshin Line, 5 minutes on the Chiyoda Line, or about 7 minutes from JR Harajuku Station.</li>
+            <li><strong>Hours:</strong> listed as 12 noon to 8 PM, but that isn't confirmed, so call before you go.</li>
+            <li><strong>Phone:</strong> <a href="tel:+81357784170">03-5778-4170</a></li>
+            <li class="tp-dist" hidden></li>
+          </ul>
+          <p class="tp-dirs">
+            <a href="https://maps.apple.com/?daddr=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D6-16-5&amp;dirflg=w" target="_blank" rel="noopener noreferrer">Walking directions in Apple Maps<span class="tp-sr"> to White atelier BY CONVERSE</span></a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=White%20atelier%20BY%20CONVERSE%2C%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%AE%AE%E5%89%8D6-16-5" target="_blank" rel="noopener noreferrer">Walking directions in Google Maps<span class="tp-sr"> to White atelier BY CONVERSE</span></a>
+          </p>
+        </article>
+      </section>
+
+      <section class="tp-section" id="tp-map-section" aria-labelledby="tp-map-h">
+        <h2 id="tp-map-h">Map</h2>
+        <p>A visual map of the same two stores, for anyone helping with directions. It doesn't have anything that isn't in the store list above. <a href="#tp-end">Skip the map</a></p>
+        <div class="tp-map" role="region" aria-label="Map of the two Converse stores in Harajuku"></div>
+      </section>
+      <p id="tp-end" class="tp-end" tabindex="-1">End of page.</p>
     </div>
 
     <style>
-      .tp-root { box-sizing: border-box; width: min(100%, 1200px); font-size: 15px; line-height: 1.45; }
+      .tp-root { box-sizing: border-box; width: min(100%, 1200px); font-size: 17px; line-height: 1.5; }
       .tp-root *, .tp-root *::before, .tp-root *::after { box-sizing: border-box; }
-      .tp-title { margin: 0 0 36px; font-size: inherit; font-weight: 400; line-height: 1.2; }
-      .tp-legend { list-style: none; max-width: 680px; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
-      .tp-legend li { display: flex; gap: 10px; align-items: flex-start; }
-      .tp-legend strong { font-weight: 600; }
-      .tp-swatch {
-        flex: 0 0 auto; width: 14px; height: 14px; margin-top: 3px; border-radius: 50%;
-        border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45);
+      .tp-root h1, .tp-root h2, .tp-root h3 { font-weight: 600; line-height: 1.2; margin: 0; }
+      .tp-title { font-size: 28px; margin-bottom: 14px !important; }
+      .tp-root h2 { font-size: 22px; margin-bottom: 14px; }
+      .tp-root h3 { font-size: 19px; margin-bottom: 8px; }
+      .tp-root p { max-width: 680px; margin: 0 0 14px; }
+      .tp-intro { color: #333; }
+      .tp-root a { color: #0047ab; }
+      .tp-root a:focus-visible, .tp-root button:focus-visible { outline: 3px solid #0066cc; outline-offset: 3px; }
+      .tp-toc ul { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+      .tp-toc a { display: inline-block; padding: 8px 0; }
+      .tp-section { margin-top: 44px; max-width: 760px; }
+      .tp-facts { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; max-width: 680px; }
+      .tp-facts strong { font-weight: 600; }
+      .tp-dist { font-weight: 600; }
+      .tp-card { border: 2px solid #000; padding: 18px 20px; max-width: 680px; display: grid; gap: 16px; }
+      .tp-card p { margin: 0; }
+      .tp-card [lang="ja"] { display: block; font-size: 22px; line-height: 1.5; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; }
+      .tp-en { display: block; margin-top: 4px; font-size: 15px; color: #4a4a4a; }
+      .tp-store { border-top: 1px solid #ccc; padding-top: 22px; margin-top: 22px; }
+      .tp-dirs { display: flex; flex-wrap: wrap; gap: 10px; max-width: 680px; }
+      .tp-root .tp-dirs a {
+        display: inline-flex; align-items: center; min-height: 48px; padding: 12px 16px;
+        background: #000; color: #fff; text-decoration: none; font-weight: 600;
       }
+      .tp-root .tp-dirs a:hover { background: #333; }
+      .tp-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+      .tp-end { margin-top: 24px; font-size: 13px; color: #616161; }
       .tp-map {
         position: relative; isolation: isolate; z-index: 0; /* keeps Leaflet's layers under sticky headers */
         width: 100%; height: 60vh; min-height: 340px; background: #eee;
       }
       .tp-root .leaflet-container { font: inherit; }
-      .tp-photos { display: grid; gap: 20px; max-width: 680px; margin: 0 0 28px; }
+      .tp-photos { display: grid; gap: 24px; max-width: 460px; margin: 24px 0 0; }
       .tp-photos figure { margin: 0; }
       .tp-photos img { display: block; width: 100%; height: auto; }
-      .tp-photos figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #616161; }
+      .tp-photos figcaption { margin-top: 8px; font-size: 15px; line-height: 1.45; color: #4a4a4a; }
       .tp-photos figcaption strong { color: #000; font-weight: 600; }
-      .tp-footer { max-width: 680px; margin: 14px 0 0; font-size: 12px; line-height: 1.45; color: #616161; }
 
       /* Pins: 22px circles, 3px white border, drop shadow */
       .tp-pin { background: none; border: 0; }
@@ -144,14 +230,14 @@
       .tp-popup-dist:empty { display: none; }
 
       /* "Show my location" bar */
-      .tp-locate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; }
+      .tp-locate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 8px; }
       .tp-locate-btn {
         appearance: none; min-height: 44px; padding: 10px 16px; border: 1px solid #000; border-radius: 0;
         background: #fff; color: #000; font: inherit; font-weight: 600; cursor: pointer;
       }
       .tp-locate-btn:hover { background: #000; color: #fff; }
       .tp-locate-btn[disabled] { opacity: .5; cursor: progress; }
-      .tp-locate-status { margin: 0; font-size: 13px; color: #616161; }
+      .tp-locate-status { margin: 0; font-size: 16px; color: #000; font-weight: 600; }
       .tp-locate-status:empty { display: none; }
 
       /* Visitor's position: blue dot, pulsing halo, compass cone */
@@ -181,8 +267,8 @@
       @media (prefers-reduced-motion: reduce) { .tp-me-halo { animation: none; } }
 
       @media (max-width: 700px) {
-        .tp-root { font-size: 14px; }
-        .tp-title { margin-bottom: 28px; }
+        .tp-root { font-size: 17px; }
+        .tp-title { font-size: 26px; }
       }
     </style>
 
@@ -295,6 +381,8 @@
       var btn = root.querySelector(".tp-locate-btn");
       var statusEl = root.querySelector(".tp-locate-status");
       var NEAR_KM = 60;             // "in Tokyo" — within this distance of a pin
+      var cardDist = root.querySelectorAll(".tp-store .tp-dist"); // same order as STORES
+      var lastSpoken = { text: "", nearest: null, m: 0, t: 0 };
       var me = null;                // { lat, lng, acc }
       var meMarker = null, meCircle = null, meEl = null;
       var watchId = null, wantLocation = false, firstFix = true, heading = null, compassOn = false;
@@ -306,6 +394,14 @@
         var a = m < 1000 ? (Math.round(m / 10) * 10) + " m" : km < 10 ? km.toFixed(1) + " km" : Math.round(km).toLocaleString() + " km";
         var b = mi < 0.1 ? (Math.round(m * 3.28084 / 10) * 10) + " ft" : mi < 10 ? mi.toFixed(1) + " mi" : Math.round(mi).toLocaleString() + " mi";
         return a + " (" + b + ")";
+      }
+
+      // Compass direction from the visitor to a store, in words.
+      function bearing(aLat, aLng, bLat, bLng) {
+        var r = Math.PI / 180, y = Math.sin((bLng - aLng) * r) * Math.cos(bLat * r);
+        var x = Math.cos(aLat * r) * Math.sin(bLat * r) - Math.sin(aLat * r) * Math.cos(bLat * r) * Math.cos((bLng - aLng) * r);
+        var deg = (Math.atan2(y, x) / r + 360) % 360;
+        return ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][Math.round(deg / 45) % 8];
       }
 
       // Straight-line distance in metres (haversine), so it works before Leaflet loads.
@@ -329,26 +425,40 @@
       function onPos(p) {
         me = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy };
         btn.disabled = false;
-        btn.textContent = "Center on me";
+        btn.textContent = "Check distances again";
 
-        var nearest = null, nearestM = Infinity;
-        STORES.forEach(function (s) {
-          var m = dist(me.lat, me.lng, s.lat, s.lng);
-          if (s.distEl) s.distEl.textContent = fmt(m) + " from you, straight line";
-          if (m < nearestM) { nearestM = m; nearest = s; }
+        var nearest = null, nearestM = Infinity, nearestDir = "";
+        STORES.forEach(function (s, i) {
+          var m = dist(me.lat, me.lng, s.lat, s.lng), dir = bearing(me.lat, me.lng, s.lat, s.lng);
+          var line = "About " + fmt(m) + " from you, to the " + dir + ", in a straight line (walking is usually farther).";
+          if (s.distEl) s.distEl.textContent = fmt(m) + " from you, to the " + dir + ", straight line";
+          if (cardDist[i]) { cardDist[i].textContent = line; cardDist[i].hidden = false; }
+          if (m < nearestM) { nearestM = m; nearest = s; nearestDir = dir; }
         });
-        if (nearestM / 1000 <= NEAR_KM) {
-          setStatus("Closest: " + nearest.name + " — " + fmt(nearestM) + " away. Tap a pin to see how far it is.");
-        } else {
-          setStatus("You're about " + fmt(nearestM) + " from these stores. Distances are in each pin.");
-        }
+        announce(nearest, nearestM, nearestDir, false);
         if (map) showMe();
+      }
+
+      // Tells screen readers the result without repeating it on every GPS update:
+      // only when the closest store changes, the distance changes by 100 m or more
+      // (at most every 20 seconds), or the visitor asks again.
+      function announce(nearest, m, dir, force) {
+        if (!nearest) return;
+        var now = Date.now();
+        var changed = nearest !== lastSpoken.nearest || Math.abs(m - lastSpoken.m) >= 100;
+        if (!force && !(changed && now - lastSpoken.t > 20000) && lastSpoken.text) return;
+        var text = m / 1000 <= NEAR_KM
+          ? "Closest store: " + nearest.name + ", about " + fmt(m) + " to the " + dir + " in a straight line. Walking directions are in the store list below."
+          : "You're about " + fmt(m) + " from these stores, so you're not in Tokyo yet. Distances are listed with each store.";
+        if (force && text === lastSpoken.text) text += " ";  // makes screen readers read it again
+        lastSpoken = { text: text, nearest: nearest, m: m, t: now };
+        setStatus(text);
       }
 
       function onErr(e) {
         if (me && e && e.code !== 1) return; // a GPS hiccup after we already have a fix: keep the last position
         btn.disabled = false;
-        btn.textContent = "Show my location";
+        btn.textContent = "Find the closest store to me";
         wantLocation = false;
         stopWatch();
         if (e && e.code === 1) {
@@ -417,8 +527,11 @@
 
       btn.addEventListener("click", function () {
         startCompass();
-        if (me && map) {
-          map.setView([me.lat, me.lng], Math.max(map.getZoom(), 15));
+        if (me) {
+          var best = null, bestM = Infinity;
+          STORES.forEach(function (s) { var d = dist(me.lat, me.lng, s.lat, s.lng); if (d < bestM) { bestM = d; best = s; } });
+          announce(best, bestM, bearing(me.lat, me.lng, best.lat, best.lng), true);
+          if (map) map.setView([me.lat, me.lng], Math.max(map.getZoom(), 15));
           return;
         }
         if (!navigator.geolocation) { setStatus("This browser can't share its location."); return; }
@@ -426,7 +539,7 @@
         wantLocation = true;
         btn.disabled = true;
         btn.textContent = "Finding you…";
-        setStatus("");
+        setStatus("Finding your location. Your phone may ask for permission.");
         stopWatch();
         startWatch();
       });
