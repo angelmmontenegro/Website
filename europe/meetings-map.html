@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meetings Map — Europe Trip</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body { margin: 0; height: 100%; font-family: Georgia, 'Times New Roman', serif; }
+  #map { height: 100%; width: 100%; }
+  .hdr { position: absolute; top: 12px; left: 54px; z-index: 1000; background: rgba(250,248,244,.95); border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; max-width: 320px; }
+  .hdr h1 { font-size: 17px; margin: 0 0 4px; }
+  .hdr p { font-size: 12.5px; color: #555; margin: 0; line-height: 1.45; }
+  .hdr a { color: #33527a; }
+  .pop b { font-size: 14px; }
+  .pop { font-size: 13px; line-height: 1.5; }
+  .legend-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <h1>Meetings Map</h1>
+  <p><span class="legend-dot" style="background:#4a7c4a"></span>Kingdom Hall &nbsp;<span class="legend-dot" style="background:#888"></span>Where I'm staying<br>
+  Closest congregation to each stay, verified in the JW meeting finder, Dec 27 2026. Details: <a href="meetings.html">meetings list</a> · <a href="./">trip map</a></p>
+</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map = L.map('map').setView([50.5, 10], 5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+}).addTo(map);
+
+var hallIcon = L.divIcon({ className: '', html: '<div style="background:#4a7c4a;width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>', iconSize: [16,16], iconAnchor: [8,8] });
+var stayIcon = L.divIcon({ className: '', html: '<div style="background:#888;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>', iconSize: [12,12], iconAnchor: [6,6] });
+
+var halls = [
+  { lat: 51.53138, lng: -0.04040, t: "London, Hackney — English", b: "184 Grove Road, E3 5TG · 3 km from the flat<br>Midweek Thu 7:30 PM · Weekend Sun 10:00 AM<br><b>In window: Thu Dec 31, 7:30 PM</b> (clashes with Defected NYE)" },
+  { lat: 50.81850, lng: 4.33543, t: "FOREST, Brussels — French", b: "Av. Jupiter 109 B, 1190 Forest · 2 km from Le Louise<br>Midweek Wed 7:00 PM · Weekend Sun 2:00 PM (from Jan 1)<br><b>In window: Sun Jan 3, 2:00 PM</b> (clashes with Twin Peaks Block 1)" },
+  { lat: 52.39590, lng: 4.93390, t: "Amsterdam-Nieuwendam — Dutch", b: "Breedveld 9, 1025 PZ · 2 km from Bunk<br>Midweek Tue 7:30 PM · Weekend Sat 6:00 PM<br><b>In window: Tue Jan 5, 7:30 PM</b><br>Same hall: Amsterdam-Engels Stad (English), Wed/Sun" },
+  { lat: 52.55969, lng: 13.47242, t: "Berlin-Lichtenberg — German", b: "Liebermannstr. 76, 13088 Berlin · 6 km from Circus Hostel<br>Midweek Wed 7:00 PM · Weekend Sun 5:00 PM<br><b>In window: Wed Jan 6, 7:00 PM</b> (arrival evening)" },
+  { lat: 50.05780, lng: 14.42706, t: "Praha-ukrajinský-jih — Ukrainian", b: "Brabcova 1159/2, Praha 4 · 2 km from Czech Inn<br>Midweek Mon 6:30 PM (from Jan 4) · Weekend Sat 10:00 AM (from Jan 4)<br><b>In window: Mon Jan 11, 6:30 PM</b>" },
+  { lat: 48.21959, lng: 16.37442, t: "Wien-Leopoldstadt — German", b: "Malzgasse 2, 1020 Wien · 1 km from Hyatt Regency<br>Midweek Wed 7:00 PM · Weekend Sat 6:00 PM<br><b>In window: Wed Jan 13, 7:00 PM</b>" },
+  { lat: 47.49741, lng: 19.06892, t: "Budapest — Akácfa u. 4 hall", b: "Akácfa u. 4, 1072 Budapest · 3 km from Kimpton BEM<br>Sign Language cong.: Tue 6:15 PM / Sat 10:00 AM<br>English cong. (Angol) also meets here, time TBC<br><b>In window: Fri Jan 15, 6:00 PM</b> (Erzsébetváros, per Feb 2026 table)" },
+  { lat: 47.49786, lng: 19.07580, t: "Budapest — Luther u. 4 hall", b: "Luther u. 4, 1081 Budapest<br><b>In window: Thu Jan 14, 6:30 PM</b> midweek (per Feb 2026 table)" },
+  { lat: 48.88245, lng: 2.37071, t: "PARIS SECRETAN — French", b: "1 Avenue Secrétan, 75019 Paris · 0.8 km from the Airbnb<br>Midweek Mon 7:30 PM (from Jan 4) · Weekend Sat 3:00 PM (from Jan 4)<br><b>In window: Mon Jan 18, 7:30 PM</b> (only if Mont Saint-Michel is dropped)" }
+];
+
+var stays = [
+  { lat: 51.51408, lng: -0.06332, t: "London stay — Christian Street, E1 1QD" },
+  { lat: 50.83432, lng: 4.35688, t: "Brussels stay — Le Louise, Avenue Louise 40" },
+  { lat: 52.38810, lng: 4.91394, t: "Amsterdam stay — Bunk, Hagedoornplein 2" },
+  { lat: 52.53017, lng: 13.40195, t: "Berlin stay — Circus Hostel, Weinbergsweg 1a" },
+  { lat: 50.07137, lng: 14.44860, t: "Prague stay — Czech Inn, Krymská 14" },
+  { lat: 48.21067, lng: 16.36811, t: "Vienna stay — Hyatt Regency, Am Hof 2" },
+  { lat: 47.51208, lng: 19.03790, t: "Budapest stay — Kimpton BEM, Bem tér 3" },
+  { lat: 48.87120, lng: 2.36570, t: "Paris stay — Airbnb, Canal Saint-Martin area (approx.)" }
+];
+
+halls.forEach(function(h) {
+  L.marker([h.lat, h.lng], { icon: hallIcon }).addTo(map)
+    .bindPopup('<div class="pop"><b>' + h.t + '</b><br>' + h.b + '</div>');
+});
+stays.forEach(function(s) {
+  L.marker([s.lat, s.lng], { icon: stayIcon }).addTo(map)
+    .bindPopup('<div class="pop"><b>' + s.t + '</b></div>');
+});
+</script>
+</body>
+</html>
