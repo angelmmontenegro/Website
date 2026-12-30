@@ -208,8 +208,8 @@ locBtn.onclick = () => {
     const first = !myLoc;
     myLoc = L.latLng(pos.coords.latitude, pos.coords.longitude);
     if (!myMarker) {
-      myMarker = L.circleMarker(myLoc, { radius: 8, color: '#fff', weight: 3, fillColor: '#2f7cf6', fillOpacity: 1 }).addTo(map).bindPopup('You are here');
-      myCircle = L.circle(myLoc, { radius: pos.coords.accuracy || 30, color: '#2f7cf6', weight: 1, fillOpacity: .08, interactive: false }).addTo(map);
+      myMarker = L.circleMarker(myLoc, { renderer: pinRenderer, radius: 8, color: '#fff', weight: 3, fillColor: '#2f7cf6', fillOpacity: 1 }).addTo(map).bindPopup('You are here');
+      myCircle = L.circle(myLoc, { renderer: pinRenderer, radius: pos.coords.accuracy || 30, color: '#2f7cf6', weight: 1, fillOpacity: .08, interactive: false }).addTo(map);
     } else { myMarker.setLatLng(myLoc); myCircle.setLatLng(myLoc); }
     const n = nearestPin(myLoc);
     locStatus.textContent = 'Nearest pin: ' + n.pin.name + ' (' + n.pin.city + ') — ' + fmtDist(n.d) + ' away. Tap any pin for its distance.';
